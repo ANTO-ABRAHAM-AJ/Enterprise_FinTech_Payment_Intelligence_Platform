@@ -146,7 +146,7 @@ Builds the enterprise data foundation required for payment and fraud analytics.
 
 ### Outcome
 
-A structured enterprise data layer capable of supporting downstream SQL analytics, machine learning, and business intelligence.
+A structured enterprise data layer capable of supporting downstream SQL analytics, machine learning, and business intelligence. Star schema integrity (raw → staging → fact row-count reconciliation) is independently validated in `06_Validation_Queries.sql`.
 
 ## 02 — SQL Analytics
 
@@ -219,6 +219,9 @@ Model Training
 Model Evaluation
       │
       ▼
+Leakage Sensitivity Check
+      │
+      ▼
 Champion Model Selection
       │
       ▼
@@ -246,14 +249,20 @@ Random Forest was selected based on the overall evaluation of:
 - False-positive performance
 - Operational suitability
 
+This selection holds after a dedicated leakage sensitivity check (below) — Random Forest remains the recommended model, with performance reported transparently.
+
 ### Model Performance
 
-| Metric | Random Forest |
-|---|---|
-| Precision | 95.72% |
-| Recall | 99.45% |
-| F1 Score | 97.55% |
-| ROC-AUC | 99.88% |
+⚠️ **Leakage Sensitivity Check Performed.** During review, four engineered features (`OriginBalanceChange`, `AmountToOriginBalanceRatio`, `NewBalanceOrig`, `BalanceGap`) were identified as potentially encoding a known PaySim simulator artifact — fraudulent transactions in PaySim frequently show the origin account balance reset to 0 regardless of actual transaction amount, a quirk of the simulator rather than genuine fraud behavior. Retraining the identical model with these 4 features removed confirmed a real, material effect. Both sets of numbers are reported below for transparency; the "After Leakage Check" figures are the more defensible, real-world estimate.
+
+| Metric | Random Forest (Original) | Random Forest (After Leakage Check) |
+|---|---:|---:|
+| Precision | 95.72% | **78.47%** |
+| Recall | 99.45% | **84.97%** |
+| F1 Score | 97.55% | 81.59% |
+| ROC-AUC | 99.88% | 99.23% |
+
+Full methodology: `04_Machine_Learning/notebooks/06B_Leakage_Sensitivity_Check.ipynb` and `06_Model_Evaluation_Results.md`.
 
 ### Explainable AI
 
@@ -262,6 +271,8 @@ SHAP (SHapley Additive exPlanations) was used to provide:
 - Global feature importance
 - Local transaction-level explanations
 - Business interpretation of model predictions
+
+SHAP's global feature importance output was, in fact, instrumental in identifying the features later confirmed as leakage-risk via the sensitivity check above.
 
 ### Deployment Artifacts
 - `Champion_Fraud_Model.pkl`
@@ -308,6 +319,8 @@ Provides visibility into:
 - Feature Importance
 - SHAP Insights
 - Model Recommendations
+
+*(Reported figures updated to reflect the leakage sensitivity check — see `05_Business_Intelligence/01_Dashboard_Results.md`.)*
 
 ### 🏛️ Semantic Model
 
@@ -618,6 +631,8 @@ Therefore, production metrics such as:
 
 are outside the scope of this implementation.
 
+The project also identified and transparently documented a dataset-specific machine learning risk: certain engineered features were found, through a dedicated sensitivity check, to likely encode a PaySim simulator artifact rather than genuine fraud behavior (see Phase 04 above). Reported model performance reflects this finding rather than the higher, unverified original figures.
+
 The project intentionally maintains transparency about these limitations.
 
 ---
@@ -649,6 +664,10 @@ Future versions of the platform could extend the solution with:
 - Model drift detection
 - Continuous model monitoring
 - Automated deployment pipelines
+
+### 🔬 Further Validation
+- Apply the same leakage-sensitivity methodology to the XGBoost model (not yet tested)
+- Validate model performance against non-simulated, real-world transaction data
 
 ---
 
@@ -700,10 +719,10 @@ It provides a structured foundation for:
 
 ### Completed Phases
 - ✅ 00 — Business Context
-- ✅ 01 — Data Engineering
+- ✅ 01 — Data Engineering *(row-count reconciliation validated)*
 - ✅ 02 — SQL Analytics
 - ✅ 03 — Advanced SQL
-- ✅ 04 — Machine Learning
+- ✅ 04 — Machine Learning *(leakage sensitivity check completed and transparently reported)*
 - ✅ 05 — Business Intelligence
 - ✅ 06 — Product Analytics
 - ✅ 07 — Business Case Studies

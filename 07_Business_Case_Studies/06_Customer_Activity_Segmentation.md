@@ -64,7 +64,7 @@ The SQL analysis classified accounts into:
 - Medium Activity
 - Low Activity
 
-based on the total number of transactions performed by each source account.
+based on the total number of transactions performed by each source account. **The query returned 6,353,307 records (one row per source account)**, with the large majority of accounts falling into the **Low Activity** category — transaction activity is widely distributed across the account population rather than concentrated among a few high-frequency accounts.
 
 ---
 

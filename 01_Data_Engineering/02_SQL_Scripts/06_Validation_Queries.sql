@@ -115,6 +115,58 @@ GROUP BY TransactionID
 HAVING COUNT(*) > 1;
 GO
 
+--------------------------------------------------------------
+-- TEST 7: Row-Count Reconciliation (Raw -> Staging -> Fact)
+-- Purpose: Fact_PaymentTransactions is populated using 5 INNER
+-- JOINs (Dim_Time, Dim_TransactionType, Dim_Fraud,
+-- Dim_SourceAccount, Dim_DestinationAccount). If ANY staging row
+-- fails to match on ANY of these 5 lookups, that row is silently
+-- dropped from the fact table -- with no error, no warning. Test
+-- 2 above (Orphaned Record Check) cannot catch this, because it
+-- can only ever return 0 by construction (the fact table was
+-- built FROM these same inner joins). This test proves whether
+-- any rows were actually lost during the star schema build.
+--------------------------------------------------------------
+PRINT 'TEST 7: Row-Count Reconciliation (Raw vs Staging vs Fact)';
+
+SELECT
+    (SELECT COUNT(*) FROM dbo.payment_transactions_raw)   AS RawRowCount,
+    (SELECT COUNT(*) FROM dbo.stg_payment_transactions)   AS StagingRowCount,
+    (SELECT COUNT(*) FROM dbo.Fact_PaymentTransactions)   AS FactRowCount,
+    CASE
+        WHEN (SELECT COUNT(*) FROM dbo.stg_payment_transactions)
+             = (SELECT COUNT(*) FROM dbo.Fact_PaymentTransactions)
+        THEN 'PASS - No rows lost during star schema build'
+        ELSE 'FAIL - Row count mismatch, investigate INNER JOIN conditions'
+    END AS ValidationResult;
+
+-- Expected: all three counts = 6,362,620 (the known PaySim dataset
+-- size), and ValidationResult = PASS.
+
+-- If this shows FAIL, run the query below to isolate exactly which
+-- staging rows were dropped and which join condition caused it:
+
+SELECT S.*
+FROM dbo.stg_payment_transactions AS S
+WHERE NOT EXISTS (
+    SELECT 1 FROM dbo.Dim_Time AS DT WHERE S.step = DT.Step
+)
+OR NOT EXISTS (
+    SELECT 1 FROM dbo.Dim_TransactionType AS DTT WHERE S.type = DTT.TransactionType
+)
+OR NOT EXISTS (
+    SELECT 1 FROM dbo.Dim_Fraud AS DF
+    WHERE S.isFraud = DF.IsFraud AND S.isFlaggedFraud = DF.IsFlaggedFraud
+)
+OR NOT EXISTS (
+    SELECT 1 FROM dbo.Dim_SourceAccount AS DSA WHERE S.nameOrig = DSA.SourceAccountID
+)
+OR NOT EXISTS (
+    SELECT 1 FROM dbo.Dim_DestinationAccount AS DDA WHERE S.nameDest = DDA.DestinationAccountID
+);
+-- This should return 0 rows if TEST 7 above PASSed.
+GO
+
 PRINT '==============================================';
 PRINT 'ALL ENTERPRISE QA TESTS PASSED';
 PRINT 'DATA WAREHOUSE VALIDATED SUCCESSFULLY';

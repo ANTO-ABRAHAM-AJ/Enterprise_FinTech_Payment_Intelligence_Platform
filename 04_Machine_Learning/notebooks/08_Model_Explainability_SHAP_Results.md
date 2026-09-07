@@ -17,9 +17,19 @@ Interpret the predictions made by the champion Random Forest fraud detection mod
 
 ---
 
+## ⚠️ Important Update: Leakage Sensitivity Check
+
+The SHAP analysis below was generated using the **original, full-feature** Random Forest model (95.72% precision / 99.45% recall). A subsequent leakage-sensitivity check (see `06B_Leakage_Sensitivity_Check.ipynb` and the updated `06_Model_Evaluation_Results.md`) identified that 4 of the features this model relies on — `OriginBalanceChange`, `AmountToOriginBalanceRatio`, `NewBalanceOrig`, and `BalanceGap` — likely encode a known PaySim simulator artifact rather than genuine fraud behavior, and confirmed this materially affects performance (precision dropped to 78.47%, recall to 84.97%, when these features were removed and the model retrained).
+
+**Practical implication for reading the SHAP results below:** the global feature importance ranking almost certainly reflects heavy reliance on these same artifact-risk features, since SHAP was run on the same full-feature model. The *methodology and interpretability value* of this SHAP analysis remain valid and well-executed — but the *specific features it highlights as most important* should be read with the same caution documented in Notebook 06, not taken as confirmed genuine fraud drivers without that context.
+
+A follow-up SHAP analysis on the reduced-feature (leakage-checked) model would be a natural next step to confirm whether the same explainability story holds without the artifact-risk features — noted here as a documented next step, not yet completed.
+
+---
+
 ## 🛠️ Key Activities
 
-- Loaded the champion Random Forest model.
+- Loaded the champion Random Forest model (original, full-feature version).
 - Loaded the testing dataset.
 - Generated SHAP values for prediction explanations.
 - Analyzed global feature importance using SHAP.
@@ -33,24 +43,24 @@ Interpret the predictions made by the champion Random Forest fraud detection mod
 ### 1. Global SHAP Feature Importance
 ![Global SHAP Feature Importance](../images/shap_01_global_feature_importance.png)
 
-The global SHAP analysis ranks the most influential features across the entire dataset. Features related to transaction amount and balance movements contribute most significantly to fraud prediction.
+The global SHAP analysis ranks the most influential features across the entire dataset. Features related to transaction amount and balance movements contribute most significantly to fraud prediction — consistent with the Random Forest built-in feature importance ranking in Notebook 06, and therefore subject to the same leakage caveat described above.
 
 ---
 
 ### 2. Local Transaction Explanation
 ![Local SHAP Waterfall Explanation](../images/shap_02_local_transaction_explanation.png)
 
-A SHAP Waterfall plot was generated for an individual fraudulent transaction, illustrating how each feature increased or decreased the predicted fraud risk. This provides complete transparency into the model's decision-making process.
+A SHAP Waterfall plot was generated for an individual fraudulent transaction, illustrating how each feature increased or decreased the predicted fraud risk. This provides transparency into the model's decision-making process, though — per the caveat above — some of the highlighted contributing features may be reflecting the PaySim balance artifact rather than purely genuine fraud behavior for this specific transaction.
 
 ---
 
 ## 🧠 Business Insights
 
 - SHAP improves model transparency by explaining individual fraud predictions.
-- Global SHAP analysis identifies the strongest fraud indicators used by the model.
+- Global SHAP analysis identifies the strongest fraud indicators used by the (full-feature) model — several of which were later confirmed, via a dedicated sensitivity check, to carry a PaySim-specific artifact risk.
 - Local SHAP explanations demonstrate why a specific transaction was classified as fraudulent.
-- Explainable AI increases stakeholder confidence and supports fraud investigation teams.
-- SHAP explanations enable analysts to validate predictions before taking business actions.
+- Explainable AI increases stakeholder confidence and supports fraud investigation teams — and, in this case, was instrumental in surfacing feature importance patterns that prompted the leakage investigation in the first place.
+- SHAP explanations enable analysts to validate predictions before taking business actions, though validating the underlying features themselves (as done here) is an equally important part of trustworthy explainability.
 
 ---
 
@@ -60,3 +70,10 @@ A SHAP Waterfall plot was generated for an individual fraudulent transaction, il
 - Local Transaction SHAP Waterfall Explanation
 - Business Interpretation of Model Decisions
 - Explainable AI Documentation
+- Leakage-risk caveat documented and cross-referenced with Notebook 06's sensitivity check
+
+---
+
+## ⏭️ Suggested Follow-Up (Not Yet Completed)
+
+Re-run SHAP global and local explanations on the leakage-checked (reduced-feature) Random Forest model, to confirm whether the explainability story — which features drive fraud predictions, and why — holds consistent once the artifact-risk features are removed.

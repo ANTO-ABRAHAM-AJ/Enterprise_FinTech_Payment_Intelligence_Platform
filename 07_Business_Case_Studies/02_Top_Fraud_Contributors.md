@@ -62,7 +62,7 @@ The SQL analysis calculated:
 - Total Fraud Amount
 - Fraud Ranking
 
-The investigation ranked source accounts according to the total fraudulent transaction value.
+The investigation ranked source accounts according to the total fraudulent transaction value. **Several source accounts each generated fraudulent transactions totaling $10 million**, resulting in identical top fraud rankings — indicating large-value fraud is distributed across multiple accounts rather than concentrated in a single source.
 
 ---
 

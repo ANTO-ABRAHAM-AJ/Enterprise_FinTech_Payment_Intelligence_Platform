@@ -64,7 +64,7 @@ The SQL analysis calculated:
 - Activity Ranking
 - Highest Transaction Frequency
 
-The investigation ranked source accounts according to transaction volume.
+The investigation ranked source accounts according to transaction volume. **Multiple source accounts shared the highest activity level, each with 3 transactions**, resulting in tied top rankings — the highest transaction frequency is distributed across several accounts rather than concentrated in one.
 
 ---
 

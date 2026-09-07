@@ -8,6 +8,7 @@
 ![Champion Model](https://img.shields.io/badge/Champion%20Model-Random%20Forest-darkgreen)
 ![Explainable AI](https://img.shields.io/badge/Explainable%20AI-SHAP-purple)
 ![Dataset](https://img.shields.io/badge/Dataset-PaySim-red)
+![Leakage Tested](https://img.shields.io/badge/Leakage%20Sensitivity-Tested-brightgreen)
 
 ---
 
@@ -19,7 +20,7 @@ This phase focuses on designing, building, evaluating, and preparing a productio
 
 Using the **PaySim financial transaction dataset**, the pipeline transforms engineered payment features into an explainable fraud detection system capable of identifying highly imbalanced fraudulent transactions while minimizing false positives and maintaining production readiness.
 
-The complete workflow includes feature engineering, data preprocessing, model training, model evaluation, explainable AI (SHAP), deployment preparation, and executive business recommendations.
+The complete workflow includes feature engineering, data preprocessing, model training, model evaluation, explainable AI (SHAP), **a dedicated leakage-sensitivity check**, deployment preparation, and executive business recommendations.
 
 ---
 
@@ -33,6 +34,7 @@ The objectives of this phase are to:
 - Train multiple fraud detection models.
 - Compare model performance using business-focused evaluation metrics.
 - Interpret model decisions using SHAP Explainable AI.
+- **Test the champion model for dataset-specific data leakage risk, and report performance transparently based on the result.**
 - Package the winning model for deployment.
 - Produce executive business recommendations for enterprise implementation.
 
@@ -71,6 +73,7 @@ The objectives of this phase are to:
 │   ├── 04_Data_Preprocessing.ipynb
 │   ├── 05_Model_Training.ipynb
 │   ├── 06_Model_Evaluation.ipynb
+│   ├── 06B_Leakage_Sensitivity_Check.ipynb
 │   ├── 07_Model_Deployment_Preparation.ipynb
 │   ├── 08_Model_Explainability_SHAP.ipynb
 │   ├── 09_Executive_Business_Recommendations.md
@@ -108,6 +111,9 @@ Model Training
 Model Evaluation
       │
       ▼
+Leakage Sensitivity Check
+      │
+      ▼
 Champion Model Selection
       │
       ▼
@@ -132,6 +138,7 @@ Executive Business Recommendations
 | 04 | Data Preprocessing |
 | 05 | Model Training |
 | 06 | Model Evaluation |
+| 06B | Leakage Sensitivity Check |
 | 07 | Deployment Preparation |
 | 08 | Model Explainability (SHAP) |
 | 09 | Executive Business Recommendations |
@@ -168,6 +175,14 @@ The comparative analysis identified the most suitable model for enterprise deplo
 
 ---
 
+# ⚠️ Leakage Sensitivity Check
+
+During review, four engineered features on the champion Random Forest model were identified as potentially encoding a known PaySim simulator artifact (fraudulent transactions in PaySim frequently show the origin account balance reset to 0 regardless of actual transaction amount — a simulator quirk, not a genuine fraud behavior pattern).
+
+A dedicated sensitivity check (`06B_Leakage_Sensitivity_Check.ipynb`) retrained the identical model with these 4 features removed. The check confirmed a real, material effect, and the resulting numbers — rather than the original, higher figures — are reported as the defensible headline performance metrics throughout this phase's documentation. Full methodology and results are documented in `06_Model_Evaluation_Results.md`.
+
+---
+
 # 🏆 Champion Model
 
 After evaluating all candidate models, **Random Forest** was selected as the production model because it provided the best balance between:
@@ -179,6 +194,8 @@ After evaluating all candidate models, **Random Forest** was selected as the pro
 - False Positive Reduction
 - Operational Stability
 - Production Readiness
+
+This selection holds after the leakage sensitivity check — Random Forest remains the recommended model, with performance reported transparently based on the leakage-checked results.
 
 The deployment package includes:
 
@@ -199,7 +216,7 @@ The explainability module includes:
 - Local Transaction-Level Explanations
 - Business Interpretation of Fraud Predictions
 
-These insights help fraud analysts understand why transactions are classified as fraudulent and support enterprise audit and compliance requirements.
+These insights help fraud analysts understand why transactions are classified as fraudulent and support enterprise audit and compliance requirements. SHAP's global feature importance output was, in fact, instrumental in identifying the features later confirmed as leakage-risk via the sensitivity check above — see `08_Model_Explainability_SHAP_Results.md` for details.
 
 ---
 
@@ -254,6 +271,7 @@ This phase delivers:
 - Three Trained Machine Learning Models
 - Champion Random Forest Model
 - Performance Evaluation Reports
+- **Leakage Sensitivity Check and Transparent Reporting**
 - SHAP Explainability Analysis
 - Deployment Artifacts
 - Executive Business Recommendations
@@ -264,6 +282,6 @@ This phase delivers:
 
 **Status:** Completed
 
-The Machine Learning phase successfully transformed engineered payment transaction data into a production-ready fraud detection solution through advanced feature engineering, supervised learning, explainable AI, deployment preparation, and executive business recommendations.
+The Machine Learning phase successfully transformed engineered payment transaction data into a production-ready fraud detection solution through advanced feature engineering, supervised learning, explainable AI, a dedicated leakage-sensitivity check, deployment preparation, and executive business recommendations.
 
-This phase serves as the core intelligence layer of the **Enterprise FinTech Payment Intelligence Platform**, providing an end-to-end workflow from data preparation to deployment-ready fraud detection.
+This phase serves as the core intelligence layer of the **Enterprise FinTech Payment Intelligence Platform**, providing an end-to-end workflow from data preparation to deployment-ready fraud detection — with performance figures reported transparently based on documented, tested methodology rather than unverified headline numbers.

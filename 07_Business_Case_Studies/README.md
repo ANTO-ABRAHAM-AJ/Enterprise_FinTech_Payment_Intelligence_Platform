@@ -21,6 +21,8 @@ Each business case study combines SQL analytics, machine learning insights, busi
 
 Rather than focusing solely on technical implementation, these investigations illustrate how analytical findings can support operational decision-making, fraud prevention, and strategic product improvements.
 
+> 💡 **Note:** Machine learning findings referenced throughout these case studies are drawn from the Phase 04 champion Random Forest model, which underwent a dedicated leakage-sensitivity check. See `04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md` for the full, transparently-reported performance figures.
+
 ---
 
 # 🔄 Business Investigation Workflow
@@ -132,7 +134,6 @@ The business case studies demonstrate how enterprise analytics can be transforme
 ├── 07_Running_Fraud_Amount_Analysis.md
 ├── 08_Transaction_Type_Risk_Ranking.md
 │
-└── images/
 ~~~
 
 ---

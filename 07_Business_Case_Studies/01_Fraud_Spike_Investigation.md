@@ -61,7 +61,7 @@ The SQL analysis calculated:
 - Fraud Transactions by Day
 - Total Fraud Amount by Day
 
-The results identified the day with the highest concentration of fraudulent activity.
+The results identified the day with the highest concentration of fraudulent activity. **Day 17 recorded the highest number of fraudulent transactions (320), with fraud losses exceeding $63.69 million** — the highest fraud spike observed across the entire simulation period.
 
 ---
 

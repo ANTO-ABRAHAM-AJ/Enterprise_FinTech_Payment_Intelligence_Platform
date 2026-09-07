@@ -63,7 +63,7 @@ The SQL analysis calculated:
 - Largest Transaction
 - Top High-Value Source Accounts
 
-The investigation ranked source accounts according to their total transaction value.
+The investigation ranked source accounts according to their total transaction value. **The highest-value source account transferred over $92.45 million, with several other accounts exceeding $60 million** — a small group of accounts responsible for exceptionally high transaction values compared to the broader population.
 
 ---
 

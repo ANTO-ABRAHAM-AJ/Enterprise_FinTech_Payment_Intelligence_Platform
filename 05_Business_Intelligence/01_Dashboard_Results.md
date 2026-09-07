@@ -79,20 +79,34 @@ Provide transparent machine learning insights by presenting the champion fraud d
 ### 🖼️ Dashboard Preview
 ![Explainable AI Dashboard](./images/bi_03_explainable_ai_dashboard.png)
 
+> ⚠️ **Known gap:** the screenshot above was captured before a leakage-sensitivity check was performed on the champion model (see below). It may still visually display the original 95.72% / 99.45% figures. The `.pbix` file's DAX measures / text boxes should be updated and a new screenshot captured to fully match the figures reported here. This note flags that gap explicitly rather than leaving it silently inconsistent.
+
 ### 🏆 Model Performance
+
+⚠️ **Leakage Sensitivity Check Performed** — see `04_Machine_Learning/notebooks/06B_Leakage_Sensitivity_Check.ipynb` and `06_Model_Evaluation_Results.md` for full methodology. Two sets of numbers are reported here for transparency.
+
+**Original (Full Feature Set):**
 - **Champion Model:** Random Forest
-- **Precision:** 95.70%
+- **Precision:** 95.72%
 - **Recall:** 99.45%
 - **ROC-AUC:** 99.88%
 
+**After Leakage Check (4 balance-derived features removed):**
+- **Champion Model:** Random Forest
+- **Precision:** **78.47%**
+- **Recall:** **84.97%**
+- **ROC-AUC:** **99.23%**
+
+A dedicated sensitivity check identified that `AmountToOriginBalanceRatio` and `OriginBalanceChange` (below) — along with `NewBalanceOrig` and `BalanceGap` — likely encode a known PaySim simulator artifact rather than genuine fraud behavior. Removing these 4 features and retraining confirmed a real, material performance change. **The 78.47% precision / 84.97% recall figures are reported as the more defensible, real-world estimate of this model's performance.**
+
 ### 💡 Key Insights
-- **AmountToOriginalBalanceRatio** is the most influential fraud indicator.
-- **OriginBalanceChange** significantly contributes to fraud prediction.
-- SHAP-based explainability improves model transparency and interpretability.
-- Random Forest provides the strongest balance between precision, recall, and production readiness.
+- **AmountToOriginalBalanceRatio** and **OriginBalanceChange** were the most influential fraud indicators in the original model — both later identified as likely encoding a PaySim-specific simulator artifact (see Model Performance above).
+- After the leakage check, the model relies primarily on `OldBalanceOrig`, transaction amount, transaction type (TRANSFER/CASH_OUT), and timing features (day/hour) — a more genuinely behavior-driven ranking.
+- SHAP-based explainability was instrumental in surfacing this finding, improving both model transparency and the credibility of this project's reported results.
+- Random Forest remains the recommended model after the leakage check, with performance now reported transparently rather than only the higher, less defensible number.
 
 ### 💼 Business Value
-Improves stakeholder trust by providing interpretable AI predictions suitable for enterprise fraud detection systems.
+Improves stakeholder trust by providing interpretable AI predictions suitable for enterprise fraud detection systems — and by transparently reporting a leakage-sensitivity check rather than an unverified headline metric.
 
 ---
 
@@ -137,7 +151,7 @@ The Business Intelligence solution integrates enterprise analytics, fraud monito
 
 - **Executives** monitor payment platform performance through KPI-driven dashboards.
 - **Fraud Analysts** investigate suspicious transactions using operational analytics.
-- **Machine Learning Insights** provide transparent and explainable fraud predictions.
+- **Machine Learning Insights** provide transparent and explainable fraud predictions, including a documented leakage-sensitivity check.
 - **Star Schema Semantic Model** ensures scalable, maintainable, and high-performance reporting.
 
 Together, these dashboards transform raw payment transaction data into actionable business intelligence, enabling faster, data-driven decision-making across executive, operational, and analytical teams.

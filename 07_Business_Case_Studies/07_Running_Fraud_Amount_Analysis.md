@@ -61,7 +61,7 @@ The SQL analysis calculated:
 - Daily Fraud Amount
 - Running (Cumulative) Fraud Amount
 
-using SQL Window Functions to monitor fraud growth across the observation period.
+using SQL Window Functions to monitor fraud growth across the observation period. **The cumulative fraud amount steadily increased throughout the simulation, reaching approximately $12.06 billion by the final day** — demonstrating the compounding financial impact of delayed fraud detection.
 
 ---
 

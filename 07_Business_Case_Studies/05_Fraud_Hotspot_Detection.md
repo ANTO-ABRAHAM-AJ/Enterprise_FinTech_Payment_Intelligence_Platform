@@ -51,7 +51,7 @@ The objectives of this investigation are to:
 **Reference**
 
 ~~~text
-29_SQL_Business_Case_Studies.sql
+06_SQL_Business_Case_Studies.sql
 
 Case Study 5
 Fraud Hotspot Detection
@@ -62,7 +62,7 @@ The SQL analysis calculated:
 - Fraud Transactions by Period of Day
 - Fraud Transactions by Transaction Type
 
-The investigation identified combinations with the highest fraud concentration.
+The investigation identified combinations with the highest fraud concentration. **The query returned 248 distinct day / period-of-day / transaction-type combinations**, with the highest fraud concentrations consistently involving **TRANSFER and CASH_OUT** transactions.
 
 ---
 
