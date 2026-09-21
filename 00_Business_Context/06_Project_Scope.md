@@ -81,6 +81,7 @@ Train and evaluate multiple fraud detection models.
 
 **Included algorithms:**
 - Logistic Regression
+- Decision Tree
 - Random Forest
 - XGBoost
 

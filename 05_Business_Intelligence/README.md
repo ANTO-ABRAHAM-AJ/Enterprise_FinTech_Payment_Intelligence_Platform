@@ -21,6 +21,14 @@ The solution combines descriptive analytics, fraud monitoring, executive reporti
 
 ---
 
+> **Note on the `.pbix` file:** `Enterprise_FinTech_Dashboard.pbix` is ~708MB — well over GitHub's 100MB file size limit — because it imports the full 6.3M-row PaySim transaction dataset directly into the Power BI data model, rather than a pre-aggregated summary. It is hosted externally instead of committed to this repository:
+>
+> - [`Enterprise_FinTech_Dashboard.pbix`](https://drive.google.com/file/d/1MeUryk1bEgd_CHA-U2VRmOkkmbXKUP_p/view?usp=sharing) (~708MB)
+>
+> The dashboard is fully reproducible from the SQL Star Schema (Phase 01/03) and the DAX measures documented in `02_DAX_Measures.md` in this same folder — the screenshots below and the dashboard results doc capture its actual output for anyone who doesn't want to download the full file.
+
+---
+
 # 🏛️ Solution Architecture
 
 ~~~text
@@ -132,7 +140,7 @@ The analytical solution is built using an enterprise Star Schema.
 ~~~text
 05_Business_Intelligence/
 │
-├── Enterprise_FinTech_Dashboard.pbix
+├── Enterprise_FinTech_Dashboard.pbix   (hosted externally — see note above)
 ├── README.md
 ├── 01_Dashboard_Results.md
 ├── 02_DAX_Measures.md
@@ -152,7 +160,7 @@ The analytical solution is built using an enterprise Star Schema.
 - Designed a scalable Star Schema semantic model following Power BI best practices.
 - Developed reusable DAX measures for executive KPIs and fraud analytics.
 - Delivered three interactive dashboards tailored for executives, fraud analysts, and AI stakeholders.
-- Integrated Explainable AI using Random Forest model performance metrics and SHAP feature importance.
+- Integrated Explainable AI using Random Forest model performance metrics and SHAP feature importance, corrected for a data-leakage artifact identified during Phase 04 (see `01_Dashboard_Results.md`).
 - Enabled data-driven decision-making through interactive visual analytics and enterprise reporting.
 
 ---

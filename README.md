@@ -233,6 +233,7 @@ Deployment Preparation
 
 ### Models Evaluated
 - Logistic Regression
+- Decision Tree
 - Random Forest
 - XGBoost
 

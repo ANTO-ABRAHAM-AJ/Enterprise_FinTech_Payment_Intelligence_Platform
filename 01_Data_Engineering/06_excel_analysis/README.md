@@ -36,8 +36,8 @@ The Excel analysis was conducted to:
 | File | Description |
 |------|-------------|
 | `01_data_exploration.xlsx` | Dataset overview, data profiling, transaction type analysis, and initial business observations. |
-| `02_data_validation.xlsx` | Warehouse validation, referential integrity checks, fraud validation, financial validation, and quality assurance summary. |
-| `03_Business_Pivot_Analysis.xlsx` | Business analysis using Pivot Tables, Pivot Charts, KPI summaries, executive dashboard, and business insights. |
+| `02_data_validation.xlsx` | Warehouse validation, referential integrity checks, fraud validation, financial validation, and quality assurance summary. Validated against the full 6,362,620-transaction dataset. |
+| `03_Business_Pivot_Analysis.xlsx` | Business analysis using Pivot Tables, Pivot Charts, KPI summaries, executive dashboard, and business insights. Built on a 100,000-row sample of the full dataset (Excel-appropriate scale for pivot table performance). |
 
 ---
 

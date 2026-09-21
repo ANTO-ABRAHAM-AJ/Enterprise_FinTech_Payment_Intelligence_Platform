@@ -79,7 +79,7 @@ Provide transparent machine learning insights by presenting the champion fraud d
 ### 🖼️ Dashboard Preview
 ![Explainable AI Dashboard](./images/bi_03_explainable_ai_dashboard.png)
 
-> ⚠️ **Known gap:** the screenshot above was captured before a leakage-sensitivity check was performed on the champion model (see below). It may still visually display the original 95.72% / 99.45% figures. The `.pbix` file's DAX measures / text boxes should be updated and a new screenshot captured to fully match the figures reported here. This note flags that gap explicitly rather than leaving it silently inconsistent.
+*Dashboard figures reflect the corrected, leakage-checked model performance (see Model Performance below).*
 
 ### 🏆 Model Performance
 

@@ -16,43 +16,44 @@
 
 The Enterprise FinTech Payment Intelligence Platform was developed using a structured, phase-based approach that mirrors the software development lifecycle (SDLC) followed in enterprise analytics projects.
 
-The project was divided into multiple phases, beginning with business understanding and progressing through data engineering, analytics, machine learning, business intelligence, and documentation. Each phase produced specific deliverables that contributed to the overall solution.
+The project was divided into multiple phases, beginning with business understanding and progressing through data engineering, SQL analytics, machine learning, business intelligence, product analytics, and business case studies. Each phase produced specific deliverables that contributed to the overall solution.
 
 ---
 
 # 🗺️ Project Roadmap
 
 ~~~text
-Business Understanding
+Business Context
           │
           ▼
    Data Engineering
           │
           ▼
-   Data Warehousing
-          │
-          ▼
     SQL Analytics
           │
           ▼
+    Advanced SQL
+          │
+          ▼
    Machine Learning
+        (incl. Explainable AI)
           │
           ▼
-    Explainable AI
+  Business Intelligence
           │
           ▼
-  Power BI Dashboards
+   Product Analytics
           │
           ▼
-     Documentation
+Business Case Studies
           │
           ▼
-   GitHub Portfolio
+     Presentation
 ~~~
 
 ---
 
-# 📌 Phase 1: Business Understanding
+# 📌 Phase 00: Business Context
 
 ### **Objective**
 Understand the business problem, identify stakeholders, define objectives, and establish the project scope.
@@ -77,10 +78,10 @@ Understand the business problem, identify stakeholders, define objectives, and e
 
 ---
 
-# 📌 Phase 2: Data Engineering
+# 📌 Phase 01: Data Engineering
 
 ### **Objective**
-Prepare clean and reliable data for analytics and machine learning.
+Prepare clean, reliable data and design a scalable SQL data warehouse for analytics and machine learning.
 
 ### **Activities**
 - Imported payment transaction dataset
@@ -90,30 +91,17 @@ Prepare clean and reliable data for analytics and machine learning.
 - Feature engineering
 - Data validation
 - Prepared modeling dataset
+- Designed Star Schema
+- Created Fact Table and Dimension Tables
+- Implemented SQL Server database
+- Loaded processed data
+- Created indexes and optimized queries
 
 ### **Deliverables**
 - Clean Dataset
 - Feature Engineered Dataset
 - Data Preparation Notebook
 - Exploratory Data Analysis Notebook
-
----
-
-# 📌 Phase 3: Data Warehousing
-
-### **Objective**
-Design and implement a scalable SQL data warehouse.
-
-### **Activities**
-- Designed Star Schema
-- Created Fact Table
-- Created Dimension Tables
-- Implemented SQL Server database
-- Loaded processed data
-- Created indexes
-- Optimized queries
-
-### **Deliverables**
 - SQL Database
 - Star Schema
 - Fact Table
@@ -123,16 +111,16 @@ Design and implement a scalable SQL data warehouse.
 
 ---
 
-# 📌 Phase 4: SQL Analytics
+# 📌 Phase 02: SQL Analytics
 
 ### **Objective**
-Generate business insights using advanced SQL.
+Generate business insights using SQL against the enterprise data warehouse.
 
 ### **Activities**
 - Business KPI calculations
 - Fraud analysis
 - Transaction trend analysis
-- Customer behavior analysis
+- Customer/account behavior analysis
 - Payment type analysis
 - Daily transaction analysis
 - High-value transaction analysis
@@ -145,20 +133,40 @@ Generate business insights using advanced SQL.
 
 ---
 
-# 📌 Phase 5: Machine Learning
+# 📌 Phase 03: Advanced SQL
 
 ### **Objective**
-Develop predictive models for fraud detection.
+Apply advanced SQL Server techniques to solve complex analytical and reporting problems.
+
+### **Activities**
+- Built Views, Stored Procedures, and User Defined Functions
+- Applied Window Functions, CTEs, and CASE expressions
+- Applied EXISTS / NOT EXISTS, UNION ALL, and CROSS APPLY
+- Computed running totals, moving averages, and rankings
+
+### **Deliverables**
+- Reusable SQL Views and Procedures
+- Advanced SQL Demo Scripts
+- Advanced SQL Results Documentation
+
+---
+
+# 📌 Phase 04: Machine Learning & Explainable AI
+
+### **Objective**
+Develop predictive models for fraud detection, verify their reliability, and make their predictions transparent.
 
 ### **Activities**
 **Data Preparation**
 - Dataset preparation
 - Train-test split
 - Feature scaling
+- SMOTE class balancing
 
 **Model Development**
 Developed multiple classification models:
 - Logistic Regression
+- Decision Tree
 - Random Forest
 - XGBoost
 
@@ -167,23 +175,15 @@ Compared models using:
 - Accuracy, Precision, Recall, F1 Score, ROC-AUC
 - Confusion Matrix, Precision-Recall Curve
 
+**Leakage Sensitivity Check**
+- Identified 4 engineered features potentially encoding a PaySim simulator artifact
+- Retrained the champion model with these features removed and compared results
+- Adopted the corrected, lower (but honest) performance figures as the reported ones
+
 **Champion Model Selection**
-- Selected **Random Forest** based on overall business and technical performance.
+- Selected **Random Forest** based on overall business and technical performance, confirmed after the leakage sensitivity check
 
-### **Deliverables**
-- ML Pipeline
-- Trained Models
-- Model Evaluation Report
-- Champion Model
-
----
-
-# 📌 Phase 6: Explainable AI
-
-### **Objective**
-Improve transparency of machine learning predictions.
-
-### **Activities**
+**Explainable AI**
 - Generated SHAP values
 - Feature importance analysis
 - Local prediction explanation
@@ -191,13 +191,18 @@ Improve transparency of machine learning predictions.
 - Business interpretation
 
 ### **Deliverables**
+- ML Pipeline
+- Trained Models
+- Model Evaluation Report
+- Leakage Sensitivity Check Notebook and Results
+- Champion Model
 - SHAP Analysis
 - Feature Importance Report
 - Explainability Visualizations
 
 ---
 
-# 📌 Phase 7: Business Intelligence
+# 📌 Phase 05: Business Intelligence
 
 ### **Objective**
 Develop interactive dashboards for different stakeholder groups.
@@ -233,50 +238,73 @@ Develop interactive dashboards for different stakeholder groups.
 - Executive Dashboard
 - Fraud Dashboard
 - Explainable AI Dashboard
+- DAX Measures Documentation
 
 ---
 
-# 📌 Phase 8: Documentation
+# 📌 Phase 06: Product Analytics
 
 ### **Objective**
-Create professional documentation for project understanding and maintenance.
+Convert analytical findings into product strategy and business decisions.
 
 ### **Activities**
-- Business documentation
-- Technical documentation
-- SQL documentation
-- Machine learning documentation
-- Dashboard documentation
-- Repository organization
-- README preparation
+- Defined the North Star Metric (Fraud Loss Prevention) and its supporting proxy metrics
+- Built a KPI Tree connecting the North Star Metric to measurable product metrics
+- Translated findings into product recommendations
+- Prioritized initiatives using an Impact vs. Effort framework
+- Designed a conceptual experiment (Risk-Based Transaction Verification)
+- Quantified expected business impact
 
 ### **Deliverables**
-- Markdown Documentation
-- README
-- Folder Structure
-- Project Reports
+- Business Problem Definition
+- North Star Metric Document
+- KPI Tree
+- Product Metrics
+- Product Recommendations
+- Feature Prioritization
+- Experiment Design
+- Business Impact Analysis
 
 ---
 
-# 📌 Phase 9: GitHub Portfolio
+# 📌 Phase 07: Business Case Studies
 
 ### **Objective**
-Prepare the project for public presentation as an enterprise portfolio.
+Apply the platform to practical fraud investigation scenarios, translating SQL findings into business narratives.
 
-### **Activities**
-- Repository organization
-- Folder restructuring
-- Documentation review
-- Code cleanup
+### **Case Studies**
+- Fraud Spike Investigation
+- Top Fraud Contributors Investigation
+- Suspicious High-Value Accounts Investigation
+- Transaction Velocity Analysis
+- Fraud Hotspot Detection
+- Customer Activity Segmentation
+- Running Fraud Amount Analysis
+- Transaction Type Risk Ranking
+
+Each case study follows: Business Problem → SQL Investigation → ML/Product Analytics Findings → Root Cause Analysis → Business Recommendation → Expected Impact.
+
+### **Deliverables**
+- 8 Business Case Study Documents, each referencing its source SQL query from Phase 02
+
+---
+
+# 📌 Phase 08: Presentation *(Planned)*
+
+### **Objective**
+Prepare the project for public presentation as an enterprise portfolio and for interview readiness.
+
+### **Planned Activities**
+- Repository organization and final review
+- Documentation consistency review
 - README optimization
-- Version control
-- Final quality assurance
+- Version control finalization
+- Interview preparation materials
 
-### **Deliverables**
-- GitHub Repository
+### **Planned Deliverables**
 - Professional Documentation
 - Portfolio Project
-- Resume-ready Artifacts
+- Interview-ready Artifacts
 
 ---
 
@@ -284,15 +312,15 @@ Prepare the project for public presentation as an enterprise portfolio.
 
 | Milestone | Status |
 | :--- | :--- |
-| **Business Understanding** | ✅ Completed |
-| **Data Engineering** | ✅ Completed |
-| **Data Warehousing** | ✅ Completed |
-| **SQL Analytics** | ✅ Completed |
-| **Machine Learning** | ✅ Completed |
-| **Explainable AI** | ✅ Completed |
-| **Power BI Dashboards** | ✅ Completed |
-| **Documentation** | ✅ Completed |
-| **GitHub Portfolio** | ✅ Completed |
+| **00 — Business Context** | ✅ Completed |
+| **01 — Data Engineering** | ✅ Completed |
+| **02 — SQL Analytics** | ✅ Completed |
+| **03 — Advanced SQL** | ✅ Completed |
+| **04 — Machine Learning & Explainable AI** | ✅ Completed |
+| **05 — Business Intelligence** | ✅ Completed |
+| **06 — Product Analytics** | ✅ Completed |
+| **07 — Business Case Studies** | ✅ Completed |
+| **08 — Presentation** | ⏳ Planned |
 
 ---
 
@@ -300,15 +328,15 @@ Prepare the project for public presentation as an enterprise portfolio.
 
 | Phase | Deliverables |
 | :--- | :--- |
-| **Business Understanding** | Business Context Documents |
-| **Data Engineering** | Clean Dataset, EDA, Feature Engineering |
-| **Data Warehousing** | SQL Database, Star Schema |
-| **SQL Analytics** | SQL Queries, KPI Reports |
-| **Machine Learning** | Trained Models, Champion Model |
-| **Explainable AI** | SHAP Analysis, Feature Importance |
-| **Business Intelligence** | Power BI Dashboards |
-| **Documentation** | Markdown Files, README |
-| **Portfolio** | GitHub Repository |
+| **00 — Business Context** | Business Context Documents |
+| **01 — Data Engineering** | Clean Dataset, EDA, Feature Engineering, SQL Database, Star Schema |
+| **02 — SQL Analytics** | SQL Queries, KPI Reports |
+| **03 — Advanced SQL** | Views, Stored Procedures, UDFs, Advanced SQL Demos |
+| **04 — Machine Learning & Explainable AI** | Trained Models, Champion Model, Leakage Sensitivity Check, SHAP Analysis |
+| **05 — Business Intelligence** | Power BI Dashboards, DAX Measures |
+| **06 — Product Analytics** | North Star Metric, KPI Tree, Product Recommendations, Feature Prioritization |
+| **07 — Business Case Studies** | 8 Business Case Study Documents |
+| **08 — Presentation** | *(Planned)* |
 
 ---
 
@@ -332,13 +360,12 @@ Prepare the project for public presentation as an enterprise portfolio.
 
 The project successfully demonstrates:
 - End-to-end enterprise analytics workflow
-- SQL-based data warehousing
-- Advanced business analytics
-- Machine learning fraud detection
+- SQL-based data warehousing and advanced SQL technique coverage
+- Machine learning fraud detection, verified through a dedicated leakage sensitivity check
 - Explainable Artificial Intelligence
 - Interactive business intelligence dashboards
+- Product analytics and business-focused case studies
 - Professional technical documentation
-- Enterprise portfolio readiness
 
 ---
 
@@ -346,6 +373,6 @@ The project successfully demonstrates:
 
 The Enterprise FinTech Payment Intelligence Platform was executed using a structured, phase-driven approach that reflects industry-standard software and analytics development practices.
 
-From understanding the business problem to building a scalable SQL data warehouse, developing machine learning models, implementing Explainable AI, and delivering interactive Power BI dashboards, each phase contributed to a comprehensive enterprise solution.
+From understanding the business problem to building a scalable SQL data warehouse, developing and rigorously verifying machine learning models, implementing Explainable AI, delivering interactive Power BI dashboards, and translating findings into product strategy and business case studies, each phase contributed to a comprehensive enterprise solution.
 
-The completed project showcases expertise in business analysis, data engineering, SQL, machine learning, business intelligence, and technical documentation, making it a strong portfolio project for roles in Business Analytics, Data Analytics, and FinTech.
+The completed project showcases expertise in business analysis, data engineering, SQL, machine learning, business intelligence, product analytics, and technical documentation, making it a strong portfolio project for roles in Business Analytics, Data Analytics, and FinTech.
