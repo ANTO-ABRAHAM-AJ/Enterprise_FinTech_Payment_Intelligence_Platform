@@ -61,7 +61,7 @@ The SQL analysis calculated:
 - Fraud Transactions by Transaction Type
 - Fraud Risk Ranking
 
-using SQL Ranking Functions to identify payment types with the highest fraud concentration. **CASH_OUT ranked first with 4,116 fraud cases, closely followed by TRANSFER with 4,097 fraud cases** — nearly all fraud activity (8,213 of 8,213 total fraud cases) occurs within just these two transaction types.
+using SQL Ranking Functions to identify payment types with the highest fraud concentration. **CASH_OUT ranked first with 4,116 fraud cases, closely followed by TRANSFER with 4,097 fraud cases** — all fraud activity (8,213 of 8,213 fraud cases) occurs within just these two transaction types.
 
 ---
 

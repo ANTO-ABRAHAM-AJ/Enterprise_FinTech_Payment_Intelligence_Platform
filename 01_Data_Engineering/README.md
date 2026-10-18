@@ -40,7 +40,7 @@ The implementation follows enterprise data warehousing best practices using **Mi
 | **`03_Star_Schema`** | Star Schema documentation, dimensional model explanation, and schema diagrams. |
 | **`04_ER_Diagram`** | Entity Relationship (ER) diagrams illustrating database relationships and architecture. |
 | **`05_Data_Dictionary`** | Enterprise metadata documentation describing tables, columns, keys, and relationships. |
-| **`06_Excel_Analysis`** | Exploratory business analysis, data validation, Pivot Table analysis, and executive summaries using Microsoft Excel. |
+| **`06_excel_analysis`** | Exploratory business analysis, data validation, Pivot Table analysis, and executive summaries using Microsoft Excel. |
 
 ---
 

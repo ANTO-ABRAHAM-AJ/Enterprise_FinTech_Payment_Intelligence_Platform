@@ -166,7 +166,6 @@ Develop predictive models for fraud detection, verify their reliability, and mak
 **Model Development**
 Developed multiple classification models:
 - Logistic Regression
-- Decision Tree
 - Random Forest
 - XGBoost
 

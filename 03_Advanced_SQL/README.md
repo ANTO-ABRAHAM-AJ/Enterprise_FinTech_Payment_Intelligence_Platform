@@ -35,9 +35,15 @@ This folder demonstrates advanced SQL Server programming concepts used in enterp
 
 ## 📁 Files
 
-| File | Description |
-|---|---|
-| `01_Views.sql` | Reusable reporting views. |
-| `02_Stored_Procedures.sql` | Parameterized procedures for business reporting. |
-| `03_User_Defined_Functions.sql` | Scalar and table-valued functions. |
-| `04_Advanced_SQL_Demo.sql` | Comprehensive demonstrations of advanced SQL Server techniques. |
+| Script | Results | Description |
+|---|---|---|
+| [`01_Views.sql`](01_Views.sql) | [View results](01_Views_Results.md) | Reusable reporting views. |
+| [`02_Stored_Procedures.sql`](02_Stored_Procedures.sql) | [View results](02_Stored_Procedures_Results.md) | Parameterized procedures for business reporting. |
+| [`03_User_Defined_Functions.sql`](03_User_Defined_Functions.sql) | [View results](03_User_Defined_Functions_Results.md) | Scalar and table-valued functions. |
+| [`04_Advanced_SQL_Demo.sql`](04_Advanced_SQL_Demo.sql) | [View results](04_Advanced_SQL_Demo_Results.md) | Comprehensive demonstrations of advanced SQL Server techniques. |
+
+---
+
+## ⏭️ Next Module
+
+The warehouse and SQL outputs feed the fraud models in [**04_Machine_Learning**](../04_Machine_Learning/README.md).

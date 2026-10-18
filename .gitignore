@@ -1,29 +1,19 @@
-# ==========================
-# Machine Learning Datasets
-# ==========================
-04_Machine_Learning/datasets/
-
-# Large Power BI Dashboard
-05_Business_Intelligence/*.pbix
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Jupyter checkpoints
-.ipynb_checkpoints/
-
-# VS Code
-.vscode/
-
-# SQLite
-*.sqlite
-
-# Temporary files
-*.tmp
-# Large datasets
+# Large datasets (rebuilt by the notebooks)
 04_Machine_Learning/datasets/
 01_Data_Engineering/01_Dataset/paysim_raw.csv
 
-# Power BI
+# Power BI file (~708 MB, hosted on Google Drive)
 05_Business_Intelligence/*.pbix
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.vs/
+
+# Local databases and temporary files
+*.sqlite
+*.tmp

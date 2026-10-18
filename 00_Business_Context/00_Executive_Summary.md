@@ -45,7 +45,7 @@ Unlike isolated analytics projects, this platform demonstrates the complete ente
 | **Dataset Size** | ~6.3 Million Transactions |
 | **Database** | Microsoft SQL Server |
 | **Programming Language** | Python |
-| **Machine Learning Models** | Logistic Regression, Decision Tree, Random Forest, XGBoost |
+| **Machine Learning Models** | Logistic Regression, Random Forest, XGBoost |
 | **Champion Model** | Random Forest |
 | **Business Intelligence** | Power BI |
 | **Dashboards** | 3 Interactive Dashboards |
@@ -125,7 +125,7 @@ The solution enables organizations to transition from reactive fraud investigati
 
 # 🏗️ Solution Architecture
 
-> **Note:** A professional architecture diagram will replace this placeholder in the final GitHub repository.
+> **Note:** A styled version of this architecture is shown in the [main README](../README.md#how-it-works).
 
 ~~~text
 Raw Payment Dataset
@@ -160,7 +160,6 @@ The fraud detection pipeline consists of multiple supervised machine learning mo
 
 ### **Models Implemented**
 - Logistic Regression
-- Decision Tree
 - Random Forest
 - XGBoost
 

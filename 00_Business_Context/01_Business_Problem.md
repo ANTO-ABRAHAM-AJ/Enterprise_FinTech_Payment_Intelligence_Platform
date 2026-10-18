@@ -185,7 +185,7 @@ The Enterprise FinTech Payment Intelligence Platform addresses these challenges 
 - Detecting fraudulent transactions using machine learning
 - Explaining model predictions through SHAP Explainable AI
 - Delivering interactive Power BI dashboards
-- Supporting enterprise decision-making with real-time insights
+- Supporting enterprise decision-making with timely, data-driven insights
 
 This integrated approach improves fraud detection capabilities, enhances operational transparency, and enables data-driven business decisions.
 

@@ -61,7 +61,7 @@ The Executive Dashboard provides:
 - Business KPIs
 - Daily Payment Trends
 
-*These insights enable leadership to make informed strategic decisions based on real-time business data.*
+*These insights enable leadership to make informed strategic decisions based on reliable, up-to-date business data.*
 
 ---
 

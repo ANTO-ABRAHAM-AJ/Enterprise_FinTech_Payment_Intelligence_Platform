@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="214" viewBox="0 0 1280 214" role="img" aria-label="Headline results" font-family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title>Headline results</title>
+<rect x="1" y="1" width="1278" height="212" rx="16" fill="#FFFFFF" stroke="#DCE3EE"/>
+<rect x="40.0" y="30" width="376.0" height="3" rx="1.5" fill="#2563EB"/>
+<text x="40" y="58" font-size="14" fill="#2563EB" font-weight="700" text-anchor="start" letter-spacing="2.2">THE DATA</text>
+<text x="40" y="126" font-size="44" fill="#0B1736" font-weight="700" text-anchor="start" >6.36M</text>
+<text x="40" y="158" font-size="17" fill="#0B1736" font-weight="600" text-anchor="start" >payments analysed</text>
+<text x="40" y="182" font-size="14" fill="#475569" font-weight="400" text-anchor="start" >PaySim, 30 simulated days</text>
+<line x1="226.0" y1="82" x2="226.0" y2="186" stroke="#DCE3EE"/>
+<text x="240" y="126" font-size="44" fill="#0B1736" font-weight="700" text-anchor="start" >0.13%</text>
+<text x="240" y="158" font-size="17" fill="#0B1736" font-weight="600" text-anchor="start" >fraud rate</text>
+<text x="240" y="182" font-size="14" fill="#475569" font-weight="400" text-anchor="start" >8,213 fraud cases</text>
+<rect x="440.0" y="30" width="376.0" height="3" rx="1.5" fill="#E11D48"/>
+<text x="440" y="58" font-size="14" fill="#E11D48" font-weight="700" text-anchor="start" letter-spacing="2.2">THE GAP</text>
+<text x="440" y="126" font-size="44" fill="#0B1736" font-weight="700" text-anchor="start" >12.06B</text>
+<text x="440" y="158" font-size="17" fill="#0B1736" font-weight="600" text-anchor="start" >lost to fraud</text>
+<text x="440" y="182" font-size="14" fill="#475569" font-weight="400" text-anchor="start" >avg 1.46M per fraud</text>
+<line x1="626.0" y1="82" x2="626.0" y2="186" stroke="#DCE3EE"/>
+<text x="640" y="126" font-size="44" fill="#0B1736" font-weight="700" text-anchor="start" >16</text>
+<text x="640" y="158" font-size="17" fill="#0B1736" font-weight="600" text-anchor="start" >caught by the old rule</text>
+<text x="640" y="182" font-size="14" fill="#475569" font-weight="400" text-anchor="start" >of 8,213: 0.2%</text>
+<rect x="840.0" y="30" width="376.0" height="3" rx="1.5" fill="#059669"/>
+<text x="840" y="58" font-size="14" fill="#059669" font-weight="700" text-anchor="start" letter-spacing="2.2">THE MODEL</text>
+<text x="840" y="126" font-size="44" fill="#0B1736" font-weight="700" text-anchor="start" >85.0%</text>
+<text x="840" y="158" font-size="17" fill="#0B1736" font-weight="600" text-anchor="start" >of frauds caught</text>
+<text x="840" y="182" font-size="14" fill="#475569" font-weight="400" text-anchor="start" >Random Forest recall</text>
+<line x1="1026.0" y1="82" x2="1026.0" y2="186" stroke="#DCE3EE"/>
+<text x="1040" y="126" font-size="44" fill="#0B1736" font-weight="700" text-anchor="start" >78.5%</text>
+<text x="1040" y="158" font-size="17" fill="#0B1736" font-weight="600" text-anchor="start" >of alerts are fraud</text>
+<text x="1040" y="182" font-size="14" fill="#475569" font-weight="400" text-anchor="start" >precision, leakage-checked</text>
+</svg>

@@ -45,7 +45,7 @@ The objectives of this phase are to:
 ```text
 04_Machine_Learning/
 │
-├── datasets/
+├── datasets/            # generated locally by the notebooks — not stored on GitHub (too large)
 │   ├── clean_ml_dataset.csv
 │   ├── feature_engineered_dataset.csv
 │   ├── X_train_smote.csv
@@ -230,6 +230,8 @@ Deployment assets include:
 - Scaler.pkl
 - Feature_List.pkl
 - model_metadata.json
+
+> ⚠️ **Note:** these artifacts were saved from the **original 20-feature** Random Forest, before the leakage sensitivity check (`06B`). Its stored metrics (95.72% precision / 99.45% recall) are therefore the pre-check figures. A production release should retrain and re-save the model on the reduced feature set, whose honest performance is 78.47% precision / 84.97% recall.
 
 The solution is designed for integration into a REST API (e.g., FastAPI) to enable real-time fraud scoring within enterprise payment systems.
 

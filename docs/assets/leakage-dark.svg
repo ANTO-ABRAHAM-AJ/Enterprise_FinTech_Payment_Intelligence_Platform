@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Random Forest metrics before and after the leakage check" font-family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif">
+<title>Random Forest metrics before and after the leakage check</title>
+<rect x="1" y="1" width="1278" height="398" rx="16" fill="#101830" stroke="#22304F"/>
+<text x="40" y="50" font-size="28" fill="#EEF2FF" font-weight="700" text-anchor="start" >Before and after the leakage check</text>
+<text x="40" y="78" font-size="17" fill="#A5B4CF" font-weight="400" text-anchor="start" >Four features were found to encode a PaySim simulator artifact. The model was retrained without them, and the lower numbers are the ones reported.</text>
+<line x1="230.0" y1="118" x2="230.0" y2="326" stroke="#22304F"/>
+<text x="230" y="346" font-size="13" fill="#6B7A99" font-weight="400" text-anchor="middle" >75%</text>
+<line x1="414.0" y1="118" x2="414.0" y2="326" stroke="#22304F"/>
+<text x="414" y="346" font-size="13" fill="#6B7A99" font-weight="400" text-anchor="middle" >80%</text>
+<line x1="598.0" y1="118" x2="598.0" y2="326" stroke="#22304F"/>
+<text x="598" y="346" font-size="13" fill="#6B7A99" font-weight="400" text-anchor="middle" >85%</text>
+<line x1="782.0" y1="118" x2="782.0" y2="326" stroke="#22304F"/>
+<text x="782" y="346" font-size="13" fill="#6B7A99" font-weight="400" text-anchor="middle" >90%</text>
+<line x1="966.0" y1="118" x2="966.0" y2="326" stroke="#22304F"/>
+<text x="966" y="346" font-size="13" fill="#6B7A99" font-weight="400" text-anchor="middle" >95%</text>
+<line x1="1150.0" y1="118" x2="1150.0" y2="326" stroke="#22304F"/>
+<text x="1150" y="346" font-size="13" fill="#6B7A99" font-weight="400" text-anchor="middle" >100%</text>
+<text x="40" y="138" font-size="20" fill="#EEF2FF" font-weight="600" text-anchor="start" >Precision</text>
+<line x1="357.7" y1="132" x2="992.5" y2="132" stroke="#7C8BA8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="992.5" cy="132" r="8" fill="#101830" stroke="#7C8BA8" stroke-width="3"/>
+<circle cx="357.7" cy="132" r="9" fill="#60A5FA"/>
+<text x="342" y="138" font-size="18" fill="#EEF2FF" font-weight="700" text-anchor="end" >78.5%</text>
+<text x="675" y="120" font-size="15" fill="#A5B4CF" font-weight="600" text-anchor="middle" >−17.2 pts</text>
+<text x="40" y="192" font-size="20" fill="#EEF2FF" font-weight="600" text-anchor="start" >Recall</text>
+<line x1="596.9" y1="186" x2="1129.8" y2="186" stroke="#7C8BA8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1129.8" cy="186" r="8" fill="#101830" stroke="#7C8BA8" stroke-width="3"/>
+<circle cx="596.9" cy="186" r="9" fill="#60A5FA"/>
+<text x="581" y="192" font-size="18" fill="#EEF2FF" font-weight="700" text-anchor="end" >85.0%</text>
+<text x="863" y="174" font-size="15" fill="#A5B4CF" font-weight="600" text-anchor="middle" >−14.5 pts</text>
+<text x="40" y="246" font-size="20" fill="#EEF2FF" font-weight="600" text-anchor="start" >F1 score</text>
+<line x1="472.5" y1="240" x2="1059.8" y2="240" stroke="#7C8BA8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1059.8" cy="240" r="8" fill="#101830" stroke="#7C8BA8" stroke-width="3"/>
+<circle cx="472.5" cy="240" r="9" fill="#60A5FA"/>
+<text x="457" y="246" font-size="18" fill="#EEF2FF" font-weight="700" text-anchor="end" >81.6%</text>
+<text x="766" y="228" font-size="15" fill="#A5B4CF" font-weight="600" text-anchor="middle" >−16.0 pts</text>
+<text x="40" y="300" font-size="20" fill="#EEF2FF" font-weight="600" text-anchor="start" >ROC-AUC</text>
+<line x1="1121.7" y1="294" x2="1145.6" y2="294" stroke="#7C8BA8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1145.6" cy="294" r="8" fill="#101830" stroke="#7C8BA8" stroke-width="3"/>
+<circle cx="1121.7" cy="294" r="9" fill="#60A5FA"/>
+<text x="1106" y="300" font-size="18" fill="#EEF2FF" font-weight="700" text-anchor="end" >99.2% (barely moves)</text>
+<circle cx="230" cy="365" r="7" fill="#101830" stroke="#7C8BA8" stroke-width="3"/><text x="244" y="370" font-size="15" fill="#A5B4CF" font-weight="400" text-anchor="start" >original model, all features</text>
+<circle cx="480" cy="365" r="8" fill="#60A5FA"/><text x="494" y="370" font-size="15" fill="#EEF2FF" font-weight="600" text-anchor="start" >after the leakage check (reported)</text>
+</svg>

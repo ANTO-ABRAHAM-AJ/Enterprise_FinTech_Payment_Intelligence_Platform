@@ -1,9 +1,10 @@
 import pandas as pd
 from sqlalchemy import create_engine
 import urllib
+from pathlib import Path
 
 # CSV file path
-csv_path = r"C:\Users\ANTO ABRAHAM AJ\Downloads\Enterprise_FinTech_Payment_Intelligence_Platform\01_Data_Engineering\01_Dataset\paysim_raw.csv"
+csv_path = Path(__file__).resolve().parent / "paysim_raw.csv"  # place paysim_raw.csv next to this script
 
 # SQL Server connection
 params = urllib.parse.quote_plus(

@@ -88,7 +88,7 @@ Traditional rule-based systems cannot identify every fraud pattern.
 
 ## 3. Executive Business Dashboard
 ### **Business Need**
-Business leaders require real-time visibility into platform performance and fraud exposure.
+Business leaders require timely, consolidated visibility into platform performance and fraud exposure.
 ### **Expected Benefits**
 - Improve executive decision-making.
 - Monitor business KPIs.

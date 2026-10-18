@@ -6,7 +6,7 @@
   ![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
   ![Tool](https://img.shields.io/badge/Tool-Power%20BI-yellow?style=for-the-badge&logo=powerbi&logoColor=white)
   ![Architecture](https://img.shields.io/badge/Architecture-Star%20Schema-orange?style=for-the-badge)
-  ![Dashboards](https://img.shields.io/badge/Dashboards-4%20Enterprise%20Views-purple?style=for-the-badge)
+  ![Dashboards](https://img.shields.io/badge/Dashboards-3%20%2B%20Data%20Model-purple?style=for-the-badge)
 
 </div>
 
@@ -42,7 +42,7 @@ Provide an executive-level overview of payment performance, transaction volume, 
 - Executive KPIs provide continuous visibility into platform health and fraud exposure.
 
 ### 💼 Business Value
-Provides business leaders with a real-time operational overview for monitoring platform performance, transaction trends, and fraud risk.
+Provides business leaders with a single operational overview for monitoring platform performance, transaction trends, and fraud risk.
 
 ---
 
@@ -63,7 +63,7 @@ Support fraud analysts by identifying fraud patterns, monitoring suspicious tran
 ### 💡 Business Insights
 - Fraud activity is primarily concentrated in **CASH_OUT** and **TRANSFER** transactions.
 - High-value transactions contribute disproportionately to overall fraud exposure.
-- Fraud patterns vary across different periods of the day.
+- Fraud is spread almost evenly across the day (1,001–1,047 cases per period), so time of day alone is not a useful fraud signal.
 - Interactive filtering enables rapid fraud investigation and operational analysis.
 
 ### 💼 Business Value
@@ -100,7 +100,7 @@ Provide transparent machine learning insights by presenting the champion fraud d
 A dedicated sensitivity check identified that `AmountToOriginBalanceRatio` and `OriginBalanceChange` (below) — along with `NewBalanceOrig` and `BalanceGap` — likely encode a known PaySim simulator artifact rather than genuine fraud behavior. Removing these 4 features and retraining confirmed a real, material performance change. **The 78.47% precision / 84.97% recall figures are reported as the more defensible, real-world estimate of this model's performance.**
 
 ### 💡 Key Insights
-- **AmountToOriginalBalanceRatio** and **OriginBalanceChange** were the most influential fraud indicators in the original model — both later identified as likely encoding a PaySim-specific simulator artifact (see Model Performance above).
+- **AmountToOriginBalanceRatio** and **OriginBalanceChange** were the most influential fraud indicators in the original model — both later identified as likely encoding a PaySim-specific simulator artifact (see Model Performance above).
 - After the leakage check, the model relies primarily on `OldBalanceOrig`, transaction amount, transaction type (TRANSFER/CASH_OUT), and timing features (day/hour) — a more genuinely behavior-driven ranking.
 - SHAP-based explainability was instrumental in surfacing this finding, improving both model transparency and the credibility of this project's reported results.
 - Random Forest remains the recommended model after the leakage check, with performance now reported transparently rather than only the higher, less defensible number.

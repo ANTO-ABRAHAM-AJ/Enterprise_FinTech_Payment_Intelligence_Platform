@@ -1,6 +1,6 @@
 <div align="center">
 
-  # 🗺️ Enterprise Relationship (ER) Diagram
+  # 🗺️ Entity Relationship (ER) Diagram
 
   ![Architecture](https://img.shields.io/badge/Architecture-Kimball_Star_Schema-success?style=for-the-badge)
   ![Database](https://img.shields.io/badge/Database-Logical_Design-0078D4?style=for-the-badge)
@@ -92,7 +92,7 @@ The ER Diagram serves as the logical blueprint of the analytical database and su
 | File | Description |
 |------|-------------|
 | `01_ER_Diagram.png` | Enterprise Entity Relationship Diagram |
-| `README.md` | ER Diagram documentation |
+| `README.MD` | ER Diagram documentation |
 
 ---
 

@@ -96,7 +96,7 @@ Reusable SQL reporting, automated dashboards, and machine learning predictions r
 
 | Stakeholder | Business Benefit |
 | :--- | :--- |
-| **Executive Leadership** | Real-time visibility into business performance |
+| **Executive Leadership** | Consolidated visibility into business performance |
 | **Product Managers** | Data-driven product prioritization |
 | **Fraud Analysts** | Improved fraud investigation capabilities |
 | **Business Analysts** | Centralized KPI monitoring and reporting |
