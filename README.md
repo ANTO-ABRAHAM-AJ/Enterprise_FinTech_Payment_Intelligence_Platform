@@ -32,7 +32,7 @@ company could act on.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kpis-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/kpis-light.svg">
-  <img alt="Headline results: 6.36M payments analysed; 0.13% fraud rate; 12.06B lost to fraud; the existing rule caught 16 of 8,213 frauds; the Random Forest catches 85.0% of frauds with 78.5% precision after a leakage check." src="docs/assets/kpis-dark.svg" width="100%">
+  <img alt="Headline results: 6.36M simulated payments analyzed; 0.13% fraud rate; 12.06B lost to fraud (simulated units); the dataset's baseline rule caught 16 of 8,213 frauds; the Random Forest catches 85.0% of frauds with 78.5% precision after a leakage check." src="docs/assets/kpis-dark.svg" width="100%">
 </picture>
 
 ---
@@ -40,7 +40,7 @@ company could act on.
 ## The problem
 
 Fraud is rare (**1 payment in 775**) but expensive: **12.06 billion** in value, an average of **1.46 million**
-per fraudulent payment. The platform's existing rule flagged only **16 of 8,213** frauds. A payments company
+per fraudulent payment. The dataset's baseline rule flagged only **16 of 8,213** frauds. A payments company
 needs to know where fraud happens, catch it without blocking good customers, explain each decision to an analyst,
 and choose which protections to build first.
 
