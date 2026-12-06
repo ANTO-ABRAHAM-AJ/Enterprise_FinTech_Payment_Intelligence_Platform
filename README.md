@@ -96,8 +96,9 @@ DAX measures are documented in [`02_DAX_Measures.md`](05_Business_Intelligence/0
 </picture>
 
 The first Random Forest looked almost perfect. **SHAP** showed it leaned on four balance features
-(`OriginBalanceChange`, `AmountToOriginBalanceRatio`, `NewBalanceOrig`, `BalanceGap`). In PaySim, a fraudulent
-account's balance is often reset to zero whatever the amount: a quirk of the simulator, not real fraud behaviour.
+(`OriginBalanceChange`, `AmountToOriginBalanceRatio`, `NewBalanceOrig`, `BalanceGap`). SHAP only showed that reliance; checking
+those features showed why. In PaySim, a fraudulent account's balance is often reset to zero whatever the amount: a quirk of the
+simulator, not real fraud behavior. The features carried that artifact, so they gave the answer away (leakage).
 Retraining without those features cost **17 points of precision** and **14 points of recall**, and those lower
 numbers are the ones this project reports.
 
