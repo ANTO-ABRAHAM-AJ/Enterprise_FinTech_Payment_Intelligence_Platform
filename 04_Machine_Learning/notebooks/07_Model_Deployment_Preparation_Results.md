@@ -32,6 +32,8 @@ The final production assets were successfully generated.
 | `model_metadata.json` | Stores model information and performance metrics |
 
 > ⚠️ **Note:** these artifacts were saved from the **original 20-feature** Random Forest, before the leakage sensitivity check (`06B`). Its stored metrics (95.72% precision / 99.45% recall) are therefore the pre-check figures. A production release should retrain and re-save the model on the reduced feature set, whose honest performance is 78.47% precision / 84.97% recall.
+>
+> **Update:** this is now done. Notebook `06C_Corrected_Model_SHAP_and_App_Package.ipynb` retrains a compact model on the 16 corrected features and packages it in `09_Fraud_Risk_App`, live at [efpip-fraud-risk.streamlit.app](https://efpip-fraud-risk.streamlit.app/).
 
 ---
 

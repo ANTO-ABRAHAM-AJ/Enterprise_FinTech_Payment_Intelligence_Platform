@@ -2,7 +2,7 @@
 
 An interactive Streamlit app that scores a single payment for fraud risk and explains the score with SHAP.
 
-**Live app:** _add the Streamlit link here after deploying_
+**Live app:** [efpip-fraud-risk.streamlit.app](https://efpip-fraud-risk.streamlit.app/)
 
 ## What it does
 

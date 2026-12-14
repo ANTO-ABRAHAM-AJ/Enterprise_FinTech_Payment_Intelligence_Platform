@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <a href="https://efpip-fraud-risk.streamlit.app/"><img src="https://img.shields.io/badge/Live%20app-Fraud%20Risk%20Scorer-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white&labelColor=0A1022" alt="Live app: Fraud Risk Scorer"></a>
+</p>
+
+<p align="center">
   <a href="#the-problem"><b>Problem</b></a> ·
   <a href="#what-the-data-says"><b>Findings</b></a> ·
   <a href="#the-dashboards"><b>Dashboards</b></a> ·
@@ -28,6 +32,9 @@ An end-to-end payment-fraud intelligence platform on the **PaySim** mobile-money
 transactions into a **SQL Server star schema**, investigates them with SQL, trains and **explains** a fraud model
 with SHAP, monitors everything in **Power BI**, and turns the results into **product decisions** a payments
 company could act on.
+
+**Try it live:** the [Fraud Risk Scorer](https://efpip-fraud-risk.streamlit.app/) scores a single payment with the corrected 16-feature model,
+gives an approve or review decision, and uses SHAP to show which factors raised or lowered the risk.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kpis-dark.svg">
@@ -115,6 +122,11 @@ numbers are the ones this project reports.
 <img src="04_Machine_Learning/images/shap_01_global_feature_importance.png" alt="SHAP global feature importance" width="70%">
 
 Global importance from the original model: the top three features are the ones the leakage check removed.
+
+Re-run on the corrected 16-feature model ([`06C`](04_Machine_Learning/notebooks/06C_Corrected_Model_SHAP_and_App_Results.md)),
+the sender's starting balance, transfer type and amount lead instead:
+
+<img src="04_Machine_Learning/images/shap_corrected_01_global_feature_importance.png" alt="SHAP global feature importance, corrected 16-feature model" width="70%">
 Full write-up: [`08_Model_Explainability_SHAP_Results.md`](04_Machine_Learning/notebooks/08_Model_Explainability_SHAP_Results.md) ·
 method: [`06B_Leakage_Sensitivity_Check.ipynb`](04_Machine_Learning/notebooks/06B_Leakage_Sensitivity_Check.ipynb)
 
@@ -132,6 +144,7 @@ flowchart LR
     D --> E["🧠 SHAP<br/>explanations"]
     C --> F["📊 Power BI<br/>3 dashboards"]
     E --> F
+    E --> I["🛡️ Streamlit<br/>fraud-risk app"]
     F --> G["🧭 Product analytics<br/>+ 8 case studies"]
     G --> H(["✅ Business<br/>decisions"])
 
@@ -140,7 +153,7 @@ flowchart LR
     classDef bi fill:#2B2410,stroke:#FBBF24,color:#EEF2FF
     classDef out fill:#0E2A22,stroke:#34D399,color:#EEF2FF
     class A,B,C data
-    class D,E ml
+    class D,E,I ml
     class F bi
     class G,H out
 ```
@@ -152,6 +165,7 @@ flowchart LR
 | **Scale** | Views, stored procedures, functions, window functions, CTEs, CROSS APPLY | T-SQL |
 | **Predict** | Feature engineering, SMOTE, three models, evaluation, a leakage sensitivity check | Python, pandas, scikit-learn, XGBoost |
 | **Explain** | Global and transaction-level explanations of the champion model | SHAP |
+| **Serve** | A live app that scores one payment and explains it, built on the corrected model | Streamlit, SHAP |
 | **Show** | Executive, fraud and Explainable AI dashboards on a star-schema model | Power BI, DAX |
 | **Decide** | North Star metric, KPI tree, recommendations, prioritization, experiment design, case studies | Product analytics |
 
@@ -165,10 +179,11 @@ flowchart LR
 | 🏗️ | **01** Data engineering | Ingestion, cleaning, staging, star schema, ER diagram, data dictionary | [README](01_Data_Engineering) |
 | 🔎 | **02** SQL analytics | Payment, account, fraud and money-flow analysis; query optimization | [Fraud analytics](02_SQL_Analytics/03_Fraud_Analytics_Results.md) |
 | ⚙️ | **03** Advanced SQL | Views, stored procedures, user-defined functions, advanced demos | [README](03_Advanced_SQL) |
-| 🌲 | **04** Machine learning | Nine notebooks from data prep to SHAP, plus the leakage check | [Model evaluation](04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md) |
+| 🌲 | **04** Machine learning | Data prep to SHAP, the leakage check, and the corrected model behind the app | [Model evaluation](04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md) |
 | 📊 | **05** Business intelligence | Three Power BI dashboards and the DAX measures behind them | [Dashboard results](05_Business_Intelligence/01_Dashboard_Results.md) |
 | 🧭 | **06** Product analytics | North Star, KPI tree, recommendations, prioritization, experiment, impact | [README](06_Product_Analytics) |
 | 💼 | **07** Business case studies | Eight fraud investigations from question to recommendation | [README](07_Business_Case_Studies) |
+| 🛡️ | **09** Fraud risk app | Streamlit app: score one payment, approve or review, SHAP reasons | [Live app](https://efpip-fraud-risk.streamlit.app/) · [README](09_Fraud_Risk_App) |
 
 <details>
 <summary><b>The eight case studies</b></summary>
@@ -279,6 +294,7 @@ Enterprise_FinTech_Payment_Intelligence_Platform
 ├── 06_Product_Analytics       North Star, KPI tree, metrics, recommendations, prioritization, experiment
 ├── 07_Business_Case_Studies   eight fraud investigations
 ├── 08_Presentation            presentation material (planned)
+├── 09_Fraud_Risk_App          Streamlit fraud-risk app, its model and settings
 └── docs                       front-page graphics and the script that builds them
 ```
 
