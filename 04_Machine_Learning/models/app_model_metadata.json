@@ -1,0 +1,54 @@
+{
+  "project_name": "Enterprise FinTech Payment Intelligence Platform",
+  "model_type": "Random Forest Classifier (compact, corrected 16-feature model)",
+  "version": "2.0.0",
+  "author": "Anto Abraham",
+  "input_features": [
+    "DayNumber",
+    "HourOfSimulation",
+    "IsFlaggedFraud",
+    "Amount",
+    "OldBalanceOrig",
+    "OldBalanceDest",
+    "NewBalanceDest",
+    "DestinationBalanceChange",
+    "HighValueTransaction",
+    "PeriodOfDay_Evening",
+    "PeriodOfDay_Morning",
+    "PeriodOfDay_Night",
+    "TransactionType_CASH_OUT",
+    "TransactionType_DEBIT",
+    "TransactionType_PAYMENT",
+    "TransactionType_TRANSFER"
+  ],
+  "removed_artifact_features": [
+    "NewBalanceOrig",
+    "OriginBalanceChange",
+    "AmountToOriginBalanceRatio",
+    "BalanceGap"
+  ],
+  "decision_threshold": 0.807362,
+  "high_value_threshold": 518634.2,
+  "model_config": {
+    "n_estimators": 100,
+    "max_depth": 16,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample"
+  },
+  "test_metrics": {
+    "Precision": 0.7985,
+    "Recall": 0.8296,
+    "F1_Score": 0.8137,
+    "ROC_AUC": 0.9977,
+    "PR_AUC": 0.8798
+  },
+  "headline_metrics_06B": {
+    "Precision": 0.7847,
+    "Recall": 0.8497
+  },
+  "trained_with": {
+    "scikit-learn": "1.7.2",
+    "python": "3.13.9"
+  },
+  "notes": "Trained on raw (unscaled) features; the same train/test split as Notebook 04; threshold chosen on a validation slice of the training set. PaySim is simulated data."
+}
