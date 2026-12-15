@@ -27,6 +27,12 @@ Headline project figures remain the 06B corrected model: 78.47% precision, 84.97
 ![Global SHAP](../images/shap_corrected_01_global_feature_importance.png)
 ![Local SHAP](../images/shap_corrected_02_local_transaction_explanation.png)
 
+## Limitations
+- **Prototype, not a production system:** the data is simulated (PaySim), and the app is a demonstration of scoring one payment. It has not been tested on real transactions and has not prevented real fraud or losses.
+- **High-value threshold:** the 95th-percentile amount threshold is calculated on the full dataset before the split (same as notebook 03). Ideally it would come from training data only.
+- **SHAP shows contributions, not causes:** it explains how much each feature moved this model's score, not why fraud happens.
+- **XGBoost was not retested:** only Random Forest went through the leakage-sensitivity check, so this project does not claim the corrected Random Forest beats a corrected XGBoost.
+
 ## Deliverables
 - `models/Fraud_Model_App_16f.pkl`, `models/app_model_metadata.json`
 - `09_Fraud_Risk_App/` (Streamlit app, model, metadata, requirements)

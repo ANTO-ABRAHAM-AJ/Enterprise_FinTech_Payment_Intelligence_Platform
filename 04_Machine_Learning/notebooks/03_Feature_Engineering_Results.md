@@ -55,7 +55,11 @@ The following variables were encoded:
 - Period of Day
 - Transaction Type
 
+Encoding used `pd.get_dummies(..., drop_first=True)`, so Afternoon and CASH_IN are the reference categories (no column of their own). The encoding cell was missing from the saved notebook and has been restored; the saved outputs (24 columns) confirm it ran.
+
 Boolean variables were also converted into integer values (0/1) to ensure compatibility with machine learning algorithms.
+
+> ⚠️ **Known limitation:** the 95th-percentile threshold for `HighValueTransaction` was calculated on the full dataset, before the train-test split. Best practice is to calculate it on training data only and apply that same value to the test set and app inputs. With 6.36M rows, a single percentile value moves very little, but it is a small leak of test information into a feature.
 
 ---
 

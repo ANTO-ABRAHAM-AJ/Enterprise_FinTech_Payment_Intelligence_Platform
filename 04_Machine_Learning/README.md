@@ -16,9 +16,9 @@
 
 ## Overview
 
-This phase focuses on designing, building, evaluating, and preparing a production-ready Machine Learning pipeline for enterprise payment fraud detection.
+This phase builds, evaluates and demonstrates an end-to-end machine learning pipeline for payment fraud detection, as a prototype on simulated data.
 
-Using the **PaySim financial transaction dataset**, the pipeline transforms engineered payment features into an explainable fraud detection system capable of identifying highly imbalanced fraudulent transactions while minimizing false positives and maintaining production readiness.
+Using the **PaySim financial transaction dataset**, the pipeline transforms engineered payment features into an explainable fraud detection system capable of identifying highly imbalanced fraudulent transactions while keeping false positives low.
 
 The complete workflow includes feature engineering, data preprocessing, model training, model evaluation, explainable AI (SHAP), **a dedicated leakage-sensitivity check**, deployment preparation, and executive business recommendations.
 
@@ -220,9 +220,9 @@ These insights help fraud analysts understand why transactions are classified as
 
 ---
 
-# 🚀 Deployment Readiness
+# 🚀 Deployment Demonstration
 
-The trained model has been packaged into deployment-ready artifacts.
+The original model was packaged into deployment artifacts (notebook 07).
 
 Deployment assets include:
 
@@ -233,15 +233,17 @@ Deployment assets include:
 
 > ⚠️ **Note:** these artifacts were saved from the **original 20-feature** Random Forest, before the leakage sensitivity check (`06B`). Its stored metrics (95.72% precision / 99.45% recall) are therefore the pre-check figures. A production release should retrain and re-save the model on the reduced feature set, whose honest performance is 78.47% precision / 84.97% recall.
 
-The solution is designed for integration into a REST API (e.g., FastAPI) to enable real-time fraud scoring within enterprise payment systems.
+> **Update:** the corrected 16-feature model (notebook `06C`) is packaged in `09_Fraud_Risk_App` and runs as a live demonstration at [efpip-fraud-risk.streamlit.app](https://efpip-fraud-risk.streamlit.app/). The notebook 07 artifacts are superseded; their scaler was also fitted on the full dataset rather than the training split.
+
+A production version would serve the model behind an API (for example, FastAPI) and be validated on real transactions first.
 
 ---
 
 # 💼 Business Value
 
-The machine learning solution enables organizations to:
+If validated on real transactions, a solution like this could help organizations:
 
-- Detect fraudulent transactions in real time.
+- Score transactions for fraud risk at payment time.
 - Reduce financial losses caused by payment fraud.
 - Minimize false positive transaction blocks.
 - Improve customer payment experience.
@@ -284,6 +286,6 @@ This phase delivers:
 
 **Status:** Completed
 
-The Machine Learning phase successfully transformed engineered payment transaction data into a production-ready fraud detection solution through advanced feature engineering, supervised learning, explainable AI, a dedicated leakage-sensitivity check, deployment preparation, and executive business recommendations.
+The Machine Learning phase successfully transformed engineered payment transaction data into an end-to-end fraud detection prototype through advanced feature engineering, supervised learning, explainable AI, a dedicated leakage-sensitivity check, deployment preparation, and executive business recommendations.
 
-This phase serves as the core intelligence layer of the **Enterprise FinTech Payment Intelligence Platform**, providing an end-to-end workflow from data preparation to deployment-ready fraud detection — with performance figures reported transparently based on documented, tested methodology rather than unverified headline numbers.
+This phase serves as the core intelligence layer of the **Enterprise FinTech Payment Intelligence Platform**, providing an end-to-end workflow from data preparation to a deployed demonstration app — with performance figures reported transparently based on documented, tested methodology rather than unverified headline numbers.

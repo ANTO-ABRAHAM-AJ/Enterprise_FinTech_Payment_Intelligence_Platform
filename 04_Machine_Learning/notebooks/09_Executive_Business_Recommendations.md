@@ -21,7 +21,7 @@ Summarize the end-to-end machine learning pipeline, present the champion fraud d
 
 This project successfully developed an end-to-end fraud detection pipeline capable of identifying fraudulent FinTech transactions within a highly imbalanced payment dataset, where fraudulent transactions represented only **0.13%** of the total data.
 
-The solution combined advanced feature engineering, enterprise-grade preprocessing, SMOTE-based class balancing, multiple machine learning models, explainable AI (SHAP), and business-focused evaluation to produce a production-ready fraud detection system.
+The solution combined feature engineering, preprocessing, SMOTE-based class balancing, multiple machine learning models, explainable AI (SHAP), and business-focused evaluation to produce an end-to-end fraud detection prototype on simulated (PaySim) data.
 
 ---
 
@@ -56,13 +56,13 @@ Random Forest demonstrated the best operational balance by:
 - Remaining computationally efficient for real-time fraud scoring.
 - Providing strong feature importance for business explainability.
 
-This makes Random Forest the most suitable model for enterprise deployment.
+This made Random Forest the chosen model. Note: XGBoost was not put through the same leakage-sensitivity check, so this comparison is not final.
 
 ---
 
 # 🚢 4. Deployment Strategy
 
-The fraud detection pipeline has been packaged into deployment-ready artifacts.
+The original pipeline was packaged into deployment artifacts (notebook 07); the corrected 06C model now runs in a live demonstration app (`09_Fraud_Risk_App`).
 
 ### 📦 Deployment Assets
 - `Champion_Fraud_Model.pkl`
@@ -70,7 +70,7 @@ The fraud detection pipeline has been packaged into deployment-ready artifacts.
 - `Feature_List.pkl`
 - `model_metadata.json`
 
-### 🔄 Production Architecture
+### 🔄 Proposed Production Architecture
 1. Customer initiates a payment.
 2. Transaction reaches the Fraud Detection API.
 3. Incoming data is preprocessed using the saved StandardScaler.
@@ -80,7 +80,7 @@ The fraud detection pipeline has been packaged into deployment-ready artifacts.
    - Block the transaction
    - Send the transaction for manual review
 
-The solution is designed for deployment as a REST API using **FastAPI** and can be integrated with payment gateways for real-time fraud detection.
+A production version would run as a REST API (for example, **FastAPI**) and would first need validation on real transactions before integration with a payment gateway.
 
 ---
 
@@ -131,6 +131,6 @@ Future versions of this platform can be enhanced through:
 
 The Enterprise FinTech Payment Intelligence Platform successfully demonstrates an end-to-end enterprise fraud detection workflow, beginning with raw transaction data and progressing through data engineering, feature engineering, preprocessing, machine learning, explainable AI, deployment preparation, and executive business recommendations.
 
-Among the evaluated models, **Random Forest** emerged as the champion model due to its superior balance of fraud detection performance, operational efficiency, explainability, and production readiness.
+Among the evaluated models, **Random Forest** emerged as the champion model due to its balance of fraud detection performance, operational efficiency and explainability.
 
-The completed solution provides a scalable foundation for real-time fraud detection within modern digital payment ecosystems and demonstrates how machine learning can improve financial security while maintaining a positive customer experience.
+The completed prototype shows the workflow a payments company could build on for fraud detection and demonstrates how machine learning can improve financial security while maintaining a positive customer experience.

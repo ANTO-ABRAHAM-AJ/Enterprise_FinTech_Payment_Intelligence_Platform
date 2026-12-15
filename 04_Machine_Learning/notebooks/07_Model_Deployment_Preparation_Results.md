@@ -13,7 +13,7 @@
 
 ## 🎯 Objective
 
-Package the champion fraud detection model together with all required deployment artifacts, enabling real-time fraud prediction in a production environment.
+Package the champion fraud detection model together with the artifacts needed to score new transactions, as a deployment demonstration.
 
 ---
 
@@ -32,6 +32,8 @@ The final production assets were successfully generated.
 | `model_metadata.json` | Stores model information and performance metrics |
 
 > ⚠️ **Note:** these artifacts were saved from the **original 20-feature** Random Forest, before the leakage sensitivity check (`06B`). Its stored metrics (95.72% precision / 99.45% recall) are therefore the pre-check figures. A production release should retrain and re-save the model on the reduced feature set, whose honest performance is 78.47% precision / 84.97% recall.
+>
+> ⚠️ **Do not use these artifacts as the app model.** Besides predating the leakage check, `Scaler.pkl` here is fitted on the full feature-engineered dataset, while the model was trained on data scaled by the training-only scaler from notebook 04. That is a preprocessing mismatch. The artifacts are kept only as a record of the original pipeline.
 >
 > **Update:** this is now done. Notebook `06C_Corrected_Model_SHAP_and_App_Package.ipynb` retrains a compact model on the 16 corrected features and packages it in `09_Fraud_Risk_App`, live at [efpip-fraud-risk.streamlit.app](https://efpip-fraud-risk.streamlit.app/).
 
@@ -61,28 +63,28 @@ A simulated payment transaction was passed through the deployment pipeline.
 
 ---
 
-# 🚀 Deployment Readiness
+# 🚀 Deployment Demonstration
 
-The deployment package now contains:
+The original package contains:
 - Champion Random Forest model
 - Feature scaler
 - Feature list
 - Model metadata
 - Real-time inference pipeline
 
-These artifacts can be integrated into REST APIs, microservices, or enterprise payment processing systems.
+In principle, artifacts like these can be served behind a REST API. These specific artifacts are superseded by the corrected 06C model (see the notes above).
 
 ---
 
 # 📝 Notebook Summary
 
 ### ✅ Completed Tasks
-- Packaged the production-ready Random Forest model.
+- Packaged the original Random Forest model (later superseded by 06C).
 - Generated deployment artifacts.
 - Created reusable feature scaler.
 - Saved feature ordering for inference consistency.
 - Exported model metadata.
-- Demonstrated a complete end-to-end real-time fraud prediction workflow.
+- Demonstrated an end-to-end prediction workflow on a sample transaction.
 
 ---
 

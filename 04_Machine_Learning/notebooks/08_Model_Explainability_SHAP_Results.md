@@ -23,7 +23,7 @@ The SHAP analysis below was generated using the **original, full-feature** Rando
 
 **Practical implication for reading the SHAP results below:** the global feature importance ranking almost certainly reflects heavy reliance on these same artifact-risk features, since SHAP was run on the same full-feature model. The *methodology and interpretability value* of this SHAP analysis remain valid and well-executed — but the *specific features it highlights as most important* should be read with the same caution documented in Notebook 06, not taken as confirmed genuine fraud drivers without that context.
 
-**Update:** this follow-up is now done in `06C_Corrected_Model_SHAP_and_App_Package.ipynb` (results: `06C_Corrected_Model_SHAP_and_App_Results.md`). On the corrected 16-feature model, the top features are `OldBalanceOrig`, `TransactionType_TRANSFER` and `Amount`. The same model powers the live app at [efpip-fraud-risk.streamlit.app](https://efpip-fraud-risk.streamlit.app/).
+**Update:** this follow-up is now done in `06C_Corrected_Model_SHAP_and_App_Package.ipynb` (results: `06C_Corrected_Model_SHAP_and_App_Results.md`). On the corrected 16-feature model, the top features are `OldBalanceOrig`, `TransactionType_TRANSFER` and `Amount`. Use the 06C results, not the rankings below, when explaining the app model. SHAP shows how much each feature contributed to the model's score, not what causes fraud. The same model powers the live app at [efpip-fraud-risk.streamlit.app](https://efpip-fraud-risk.streamlit.app/).
 
 ---
 
