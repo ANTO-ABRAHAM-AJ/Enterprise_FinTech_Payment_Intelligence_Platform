@@ -113,6 +113,17 @@ Applying StandardScaler improved numerical consistency, while SMOTE corrected th
 
 ---
 
+## ⚠️ Known Limitation: SMOTE on Binary and One-Hot Columns
+
+`StandardScaler` and plain `SMOTE` were applied to all 20 features, including the binary and one-hot columns (`IsFlaggedFraud`, `HighValueTransaction`, `PeriodOfDay_*`, `TransactionType_*`). SMOTE creates each synthetic fraud by interpolating between two real frauds, so some synthetic rows have fractional values in these columns (for example, partly TRANSFER and partly CASH_OUT), or a fractional hour or day. This notebook does not correct for that.
+
+- **Evaluation is not affected:** the test set was split off before scaling and SMOTE and contains only real transactions, so the reported test metrics are measured on real data.
+- **Training data quality is affected:** some synthetic training rows describe transactions that cannot exist. Tree models split each column at a threshold, so the effect is likely limited, but it was not measured here.
+- **The deployed model avoids it:** notebook `06C_Corrected_Model_SHAP_and_App_Package.ipynb` trains the app model on real rows only, using `class_weight="balanced_subsample"` instead of SMOTE.
+- **In a rebuild:** use `SMOTENC` (SMOTE for mixed numeric and categorical data) on the original category columns before one-hot encoding, or use class weights, and scale only the continuous columns.
+
+---
+
 ## ✅ Business Recommendation
 
 A robust preprocessing pipeline is essential for enterprise fraud detection systems. Proper feature selection, feature scaling, balanced training data, and strict prevention of data leakage significantly improve model stability, predictive performance, and real-world deployment readiness.
