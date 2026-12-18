@@ -70,6 +70,21 @@ LABELS = {
     "TransactionType_PAYMENT": "Type is PAYMENT", "TransactionType_TRANSFER": "Type is TRANSFER",
 }
 
+def describe(k: str, x: float) -> str:
+    """Reason text that states what is true about this payment, not just the feature name."""
+    if k.startswith("TransactionType_"):
+        t = k.split("_", 1)[1]
+        return f"Type is {t}" if x else f"Type is not {t}"
+    if k.startswith("PeriodOfDay_"):
+        p = k.split("_", 1)[1].lower()
+        return f"Happened at {p}" if x else f"Not at {p}"
+    if k == "IsFlaggedFraud":
+        return "Flagged by the old rule" if x else "Not flagged by the old rule"
+    if k == "HighValueTransaction":
+        return "High-value amount (top 5%)" if x else "Not a high-value amount"
+    return f"{LABELS[k]}: {x:,.0f}"
+
+
 EXAMPLES = {
     "Everyday payment (low risk)": dict(ttype="PAYMENT", amount=1_850.0, old_orig=24_000.0,
                                         old_dest=0.0, new_dest=0.0, day=6, hour=11, flagged=False),
@@ -111,13 +126,13 @@ def build_row(v: dict) -> pd.DataFrame:
     return pd.DataFrame([row])[FEATURES]
 
 
-def contribution_chart(contrib: pd.Series):
+def contribution_chart(contrib: pd.Series, xrow: pd.Series):
     top = contrib.head(8)[::-1]
     fig, ax = plt.subplots(figsize=(6.2, 3.6))
     fig.patch.set_facecolor("#161f33")
     ax.set_facecolor("#161f33")
     colors = ["#ff6b6b" if v > 0 else "#4fd1a1" for v in top.values]
-    ax.barh([LABELS[k] for k in top.index], top.values, color=colors, height=0.6)
+    ax.barh([describe(k, xrow[k]) for k in top.index], top.values, color=colors, height=0.6)
     ax.axvline(0, color="#56627d", lw=1)
     ax.tick_params(colors="#c8d0e2", labelsize=9)
     for s in ax.spines.values():
@@ -206,10 +221,10 @@ with tab_score:
             st.markdown("#### Why this score")
             reasons = "".join(
                 f'<div class="reason"><span class="{"up" if v > 0 else "down"}">'
-                f'{"▲ raised" if v > 0 else "▼ lowered"}</span> &nbsp;{LABELS[k]}</div>'
+                f'{"▲ raised" if v > 0 else "▼ lowered"}</span> &nbsp;{describe(k, X.iloc[0][k])}</div>'
                 for k, v in contrib.head(5).items())
             st.markdown(reasons, unsafe_allow_html=True)
-            st.pyplot(contribution_chart(contrib), clear_figure=True)
+            st.pyplot(contribution_chart(contrib, X.iloc[0]), clear_figure=True)
 
             with st.expander("Full SHAP waterfall"):
                 exp = shap.Explanation(values=vals, base_values=base, data=X.iloc[0].values,
