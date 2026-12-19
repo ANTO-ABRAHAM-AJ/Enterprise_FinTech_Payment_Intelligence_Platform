@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://efpip-fraud-risk.streamlit.app/"><img src="https://img.shields.io/badge/Live%20app-Fraud%20Risk%20Scorer-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white&labelColor=0A1022" alt="Live app: Fraud Risk Scorer"></a>
+  <a href="https://efpip-fraud-risk.streamlit.app/"><img src="https://img.shields.io/badge/Live%20app-Payment%20Risk%20Console-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white&labelColor=0A1022" alt="Live app: Payment Risk Console"></a>
 </p>
 
 <p align="center">
@@ -33,8 +33,8 @@ transactions into a **SQL Server star schema**, investigates them with SQL, trai
 with SHAP, monitors everything in **Power BI**, and turns the results into **product decisions** a payments
 company could act on.
 
-**Try it live:** the [Fraud Risk Scorer](https://efpip-fraud-risk.streamlit.app/) scores a single payment with the corrected 16-feature model,
-gives an approve or review decision, and uses SHAP to show which factors raised or lowered the risk.
+**Try it live:** the [Payment Risk Console](https://efpip-fraud-risk.streamlit.app/) scores a single payment or a CSV batch with the corrected
+16-feature model, gives an approve or hold-for-review decision, and uses SHAP to show which factors raised or lowered the risk.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kpis-dark.svg">
@@ -183,7 +183,7 @@ flowchart LR
 | 📊 | **05** Business intelligence | Three Power BI dashboards and the DAX measures behind them | [Dashboard results](05_Business_Intelligence/01_Dashboard_Results.md) |
 | 🧭 | **06** Product analytics | North Star, KPI tree, recommendations, prioritization, experiment, impact | [README](06_Product_Analytics) |
 | 💼 | **07** Business case studies | Eight fraud investigations from question to recommendation | [README](07_Business_Case_Studies) |
-| 🛡️ | **09** Fraud risk app | Streamlit app: score one payment, approve or review, SHAP reasons | [Live app](https://efpip-fraud-risk.streamlit.app/) · [README](09_Fraud_Risk_App) |
+| 🛡️ | **09** Fraud risk app | Streamlit risk console: score one payment or a batch, approve or hold, SHAP reasons | [Live app](https://efpip-fraud-risk.streamlit.app/) · [README](09_Fraud_Risk_App) |
 
 <details>
 <summary><b>The eight case studies</b></summary>
