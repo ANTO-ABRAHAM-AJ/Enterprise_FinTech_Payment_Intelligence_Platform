@@ -56,7 +56,7 @@ These measures power the Executive Dashboard and provide a high-level overview o
 
 ## 🧠 Machine Learning KPI Measures
 
-These measures expose the production fraud detection model performance directly inside Power BI for business stakeholders:
+These measures expose the corrected fraud detection model's performance directly inside Power BI for business stakeholders:
 - **ML Champion Model**
 - **ML Precision**
 - **ML Recall**
