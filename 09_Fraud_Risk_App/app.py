@@ -136,6 +136,27 @@ def describe(k: str, x: float) -> str:
     return f"{LABELS[k]}: {x:,.0f}"
 
 
+def grouped_drivers(vals: np.ndarray, xrow: pd.Series, ttype: str, hour: int) -> pd.Series:
+    """Combine SHAP values that describe one fact into a single row, so every driver is a true statement about
+    the payment. SHAP values are additive, so each group's total is exact and the rows still sum to the score."""
+    v = dict(zip(FEATURES, vals))
+    pick = lambda keys: sum(v[k] for k in keys)
+    out = {
+        f"Type: {ttype}": pick([f for f in FEATURES if f.startswith("TransactionType_")]),
+        f"Time of day: hour {int(hour)} ({period_of_day(int(hour)).lower()})":
+            pick(["HourOfSimulation"] + [f for f in FEATURES if f.startswith("PeriodOfDay_")]),
+        f"Amount: {xrow['Amount']:,.0f}" + (" (top 5%)" if xrow["HighValueTransaction"] else ""):
+            pick(["Amount", "HighValueTransaction"]),
+        f"Sender balance before: {xrow['OldBalanceOrig']:,.0f}": v["OldBalanceOrig"],
+        f"Receiver balance before: {xrow['OldBalanceDest']:,.0f}": v["OldBalanceDest"],
+        f"Receiver balance after: {xrow['NewBalanceDest']:,.0f}": v["NewBalanceDest"],
+        f"Change in receiver balance: {xrow['DestinationBalanceChange']:,.0f}": v["DestinationBalanceChange"],
+        f"Day of month: {int(xrow['DayNumber'])}": v["DayNumber"],
+        "Flagged by the old rule: " + ("Yes" if xrow["IsFlaggedFraud"] else "No"): v["IsFlaggedFraud"],
+    }
+    return pd.Series(out).sort_values(key=np.abs, ascending=False)
+
+
 def is_absent(k: str, x: float) -> bool:
     """'Is not' drivers (a yes/no feature that is off) are shown faded so the payment's real facts stand out."""
     return (k.startswith(("TransactionType_", "PeriodOfDay_")) or k in ("IsFlaggedFraud", "HighValueTransaction")) and not x
@@ -328,7 +349,7 @@ with tab_score:
               </div>
             </div>""", unsafe_allow_html=True)
 
-            contrib = pd.Series(r["vals"], index=FEATURES).sort_values(key=np.abs, ascending=False).head(7)
+            contrib = grouped_drivers(r["vals"], xrow, r["raw"]["ttype"], r["raw"]["hour"])
             mx = max(contrib.abs().max(), 1e-9)
             rows = ['<div class="drv hd"><span>Risk driver</span><span>Effect</span><span style="text-align:right">Impact</span></div>']
             for k, v in contrib.items():
@@ -336,14 +357,13 @@ with tab_score:
                 bar = (f'<div class="bar" style="left:50%;width:{w:.1f}%;background:#ff6b6b"></div>' if v > 0 else
                        f'<div class="bar" style="left:{50 - w:.1f}%;width:{w:.1f}%;background:#3fc28f"></div>')
                 rows.append(
-                    f'<div class="drv{" dim" if is_absent(k, xrow[k]) else ""}"><span>{describe(k, xrow[k])}</span>'
+                    f'<div class="drv"><span>{k}</span>'
                     f'<div class="eff"><div class="mid"></div>{bar}</div>'
                     f'<span class="imp {"up" if v > 0 else "dn"}">{v*100:+.1f}</span></div>')
             st.markdown("#### Risk drivers")
             st.markdown('<div class="drivers">' + "".join(rows) + "</div>"
                         f'<div class="note">Impact = SHAP contribution in percentage points. Every payment starts at '
-                        f'{r["base"]*100:.0f} and the drivers move it to {prob*100:.1f}. Red raises risk, green lowers it; '
-                        'faded rows are things the payment is not.</div>', unsafe_allow_html=True)
+                        f'{r["base"]*100:.0f} and the drivers move it to {prob*100:.1f}. Red raises risk, green lowers it.</div>', unsafe_allow_html=True)
 
             with st.expander("Technical view: SHAP waterfall"):
                 exp = shap.Explanation(values=r["vals"], base_values=r["base"], data=xrow.values,
@@ -402,8 +422,10 @@ with tab_batch:
         X = build_frame(src)
         probs = model.predict_proba(X)[:, 1]
         vals, _ = shap_values(X)
-        top = [describe(FEATURES[i], X.iloc[n, i]) + (" (raised)" if vals[n, i] > 0 else " (lowered)")
-               for n, i in enumerate(np.abs(vals).argmax(axis=1))]
+        top = []
+        for n in range(len(X)):
+            g = grouped_drivers(vals[n], X.iloc[n], src["ttype"].iloc[n], src["hour"].iloc[n])
+            top.append(f"{g.index[0]} ({'raised' if g.iloc[0] > 0 else 'lowered'})")
         res = batch.copy()
         res["risk_score"] = (probs * 100).round(1)
         res["band"] = [band(p)[0] for p in probs]
