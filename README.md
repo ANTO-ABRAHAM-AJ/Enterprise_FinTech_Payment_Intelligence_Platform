@@ -36,6 +36,8 @@ company could act on.
 **Try it live:** the [Payment Risk Console](https://efpip-fraud-risk.streamlit.app/) scores a single payment or a CSV batch with the corrected
 16-feature model, gives an approve or hold-for-review decision, and uses SHAP to show which factors raised or lowered the risk.
 
+<a href="https://efpip-fraud-risk.streamlit.app/"><img src="09_Fraud_Risk_App/images/console_high_risk.png" alt="Payment Risk Console: a high-risk transfer held for review, with SHAP risk drivers" width="80%"></a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kpis-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/kpis-light.svg">

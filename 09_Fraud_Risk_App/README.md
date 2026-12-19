@@ -4,6 +4,10 @@ A Streamlit prototype of the corrected 16-feature fraud model: score a payment, 
 
 **Live app:** [efpip-fraud-risk.streamlit.app](https://efpip-fraud-risk.streamlit.app/)
 
+<img src="images/console_high_risk.png" alt="Payment Risk Console scoring a transfer that empties the account: 100/100, hold for review, with SHAP risk drivers" width="85%">
+
+*A transfer that moves the sender's whole balance into an account whose balance never changes, at 3 am: risk 100/100, held for review. The risk drivers add up from a 50 baseline to the score.*
+
 ## What it does
 
 | Tab | What you can do |
