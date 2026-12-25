@@ -38,6 +38,18 @@ company could act on.
 
 <a href="https://efpip-fraud-risk.streamlit.app/"><img src="09_Fraud_Risk_App/images/console_high_risk.png" alt="Payment Risk Console: a high-risk transfer held for review, with SHAP risk drivers" width="80%"></a>
 
+### ▶ Watch it working
+
+Two short narrated videos: the Power BI dashboards and the live app, explained click by click.
+
+<table>
+<tr>
+<td width="50%"><a href="https://anto-abraham.vercel.app/efpip-walkthrough.mp4"><img src="docs/assets/video-powerbi.jpg" alt="Play the Power BI walkthrough video (2:25)" width="100%"></a><br><b>Power BI walkthrough</b> · filters, fraud patterns and the explainable-AI page</td>
+<td width="50%"><a href="https://anto-abraham.vercel.app/efpip-app-demo.mp4"><img src="docs/assets/video-app.jpg" alt="Play the Payment Risk Console demo video (2:23)" width="100%"></a><br><b>Payment Risk Console demo</b> · a safe and a risky payment, batch scoring, decision log and model card</td>
+</tr>
+</table>
+
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/kpis-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/kpis-light.svg">
