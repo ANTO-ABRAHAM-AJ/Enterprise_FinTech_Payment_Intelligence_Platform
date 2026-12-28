@@ -60,7 +60,7 @@ Two short narrated videos: the Power BI dashboards and the live app, explained c
 
 ## The problem
 
-Fraud is rare (**1 payment in 775**) but expensive: **12.06 billion** in value, an average of **1.46 million**
+Fraud is rare (**1 payment in 775**) but expensive: **12.06 billion** in value, an average of **1.47 million**
 per fraudulent payment. The dataset's baseline rule flagged only **16 of 8,213** frauds. A payments company
 needs to know where fraud happens, catch it without blocking good customers, explain each decision to an analyst,
 and choose which protections to build first.
@@ -75,7 +75,7 @@ and choose which protections to build first.
 |:-:|---|---|
 | 🎯 | **All fraud sits in two transaction types.** TRANSFER and CASH_OUT carry 100% of the 8,213 frauds (49.9% and 50.1%). PAYMENT, CASH_IN and DEBIT have none. | [SQL fraud analytics](02_SQL_Analytics/03_Fraud_Analytics_Results.md) |
 | 🚨 | **The existing rule is almost blind.** It flagged 16 frauds and missed 8,197, so a model-based layer is needed. | [SQL fraud analytics](02_SQL_Analytics/03_Fraud_Analytics_Results.md) |
-| 💰 | **Fraud is high-value.** Average fraud is 1.46 million; the largest frauds reach 10 million each. | [SQL fraud analytics](02_SQL_Analytics/03_Fraud_Analytics_Results.md) |
+| 💰 | **Fraud is high-value.** Average fraud is 1.47 million; the largest frauds reach 10 million each. | [SQL fraud analytics](02_SQL_Analytics/03_Fraud_Analytics_Results.md) |
 | 🕒 | **Fraud has no quiet hour.** It is spread across morning, afternoon, evening and night, so monitoring must run around the clock. | [SQL fraud analytics](02_SQL_Analytics/03_Fraud_Analytics_Results.md) |
 | 🌲 | **A Random Forest catches 85% of frauds**, with 78.5% of its alerts being real fraud, after removing features that leaked the answer. | [Model evaluation](04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md) |
 

@@ -63,7 +63,7 @@ Support fraud analysts by identifying fraud patterns, monitoring suspicious tran
 ### 💡 Business Insights
 - Fraud activity is primarily concentrated in **CASH_OUT** and **TRANSFER** transactions.
 - High-value transactions contribute disproportionately to overall fraud exposure.
-- Fraud is spread almost evenly across the day (1,001–1,047 cases per period), so time of day alone is not a useful fraud signal.
+- Fraud is spread almost evenly across the day (2,003–2,081 cases per period; 1,001–1,047 per period within each of the two fraud types, TRANSFER and CASH_OUT), so time of day alone is not a useful fraud signal.
 - Interactive filtering enables rapid fraud investigation and operational analysis.
 
 ### 💼 Business Value

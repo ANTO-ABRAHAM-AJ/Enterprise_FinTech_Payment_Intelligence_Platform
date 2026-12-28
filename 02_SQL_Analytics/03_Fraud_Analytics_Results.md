@@ -69,7 +69,7 @@ The analysis focuses on fraud detection, fraud concentration, transaction risk, 
 **📈 SQL Output:**  
 ![Fraud Amount Analysis](images/fraud_kpi_04_fraud_amount_analysis.png)
 
-**🧠 Business Interpretation:** Fraudulent transactions account for more than **12 billion** in total fraud value, with an average fraudulent transaction exceeding **1.46 million** and the largest fraud reaching **10 million**.
+**🧠 Business Interpretation:** Fraudulent transactions account for more than **12 billion** in total fraud value, with an average fraudulent transaction of about **1.47 million** (1,467,967) and the largest fraud reaching **10 million**.
 
 **💡 Key Insight:** Although fraud frequency is low, each fraudulent transaction carries substantial financial risk.
 
