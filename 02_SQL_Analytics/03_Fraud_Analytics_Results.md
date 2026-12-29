@@ -56,7 +56,7 @@ The analysis focuses on fraud detection, fraud concentration, transaction risk, 
 
 **🧠 Business Interpretation:** Fraudulent transactions are relatively evenly distributed across Morning, Afternoon, Evening, and Night, with only slight variations between periods.
 
-**💡 Key Insight:** Fraudulent transactions occur throughout the day rather than being concentrated in a single time period.
+**💡 Key Insight:** Fraud *counts* are spread across the day, but the fraud *rate* is not: night has only 44,438 payments, so its 2,054 frauds are a 4.62% rate, against 0.08–0.12% in the other periods.
 
 **✅ Business Recommendation:** Maintain consistent fraud monitoring across all operating hours instead of focusing only on specific periods.
 

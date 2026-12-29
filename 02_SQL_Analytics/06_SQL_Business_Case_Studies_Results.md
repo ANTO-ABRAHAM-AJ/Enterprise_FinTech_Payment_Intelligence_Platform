@@ -20,7 +20,7 @@ The case studies simulate real-world FinTech business scenarios using advanced S
 
 ![Case Study 1 - Fraud Spike Investigation](images/casestudy_kpi_01_fraud_spike_investigation.png)
 
-**🧠 Business Interpretation:** Day **17** recorded the highest number of fraudulent transactions (**320**) with fraud losses exceeding **63.69 million**, making it the highest fraud spike observed in the simulation period.
+**🧠 Business Interpretation:** Day **17** recorded the highest number of fraudulent transactions (**320**) with fraud losses exceeding **636.93 million**, making it the highest fraud spike observed in the simulation period.
 
 **💡 Key Insight:** Fraud activity is not evenly distributed across time. Certain simulation days experience significantly higher fraud concentration.
 

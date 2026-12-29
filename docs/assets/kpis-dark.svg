@@ -5,7 +5,7 @@
 <text x="40" y="58" font-size="14" fill="#60A5FA" font-weight="700" text-anchor="start" letter-spacing="2.2">THE DATA</text>
 <text x="40" y="126" font-size="44" fill="#EEF2FF" font-weight="700" text-anchor="start" >6.36M</text>
 <text x="40" y="158" font-size="17" fill="#EEF2FF" font-weight="600" text-anchor="start" >payments analysed</text>
-<text x="40" y="182" font-size="14" fill="#A5B4CF" font-weight="400" text-anchor="start" >PaySim, 30 simulated days</text>
+<text x="40" y="182" font-size="14" fill="#A5B4CF" font-weight="400" text-anchor="start" >PaySim, 31 simulated days</text>
 <line x1="226.0" y1="82" x2="226.0" y2="186" stroke="#22304F"/>
 <text x="240" y="126" font-size="44" fill="#EEF2FF" font-weight="700" text-anchor="start" >0.13%</text>
 <text x="240" y="158" font-size="17" fill="#EEF2FF" font-weight="600" text-anchor="start" >fraud rate</text>

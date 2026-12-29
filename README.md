@@ -116,7 +116,7 @@ DAX measures are documented in [`02_DAX_Measures.md`](05_Business_Intelligence/0
   <img alt="Random Forest before and after the leakage check: precision 95.7% to 78.5%, recall 99.5% to 85.0%, F1 97.6% to 81.6%, ROC-AUC 99.9% to 99.2%." src="docs/assets/leakage-dark.svg" width="100%">
 </picture>
 
-The first Random Forest looked almost perfect. **SHAP** showed it leaned on four balance features
+The first Random Forest looked almost perfect. **SHAP** showed it leaned on balance features
 (`OriginBalanceChange`, `AmountToOriginBalanceRatio`, `NewBalanceOrig`, `BalanceGap`). SHAP only showed that reliance; checking
 those features showed why. In PaySim, a fraudulent account's balance is often reset to zero whatever the amount: a quirk of the
 simulator, not real fraud behavior. The features carried that artifact, so they gave the answer away (leakage).
@@ -264,7 +264,7 @@ Full design: [`07_Experiment_Design.md`](06_Product_Analytics/07_Experiment_Desi
 <br>
 
 [PaySim](https://www.kaggle.com/datasets/ealaxi/paysim1) is a synthetic mobile-money dataset: about 6.36 million
-transactions over about 30 simulated days (one step per hour), five transaction types, account balances and an
+transactions over about 31 simulated days (one step per hour), five transaction types, account balances and an
 `isFraud` label (0 legitimate, 1 fraud). The raw and intermediate datasets are not committed because of their
 size; the notebooks rebuild every analytical dataset from the source file.
 
